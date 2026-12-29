@@ -280,7 +280,7 @@
     }
 
     .toast-active {
-      animation: toastSlide 3.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: toastSlide 3.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     /* Overlays */
@@ -578,11 +578,11 @@
       100% { transform: scale(1) translateY(0); opacity: 1; }
     }
     @keyframes toastSlide {
-      0% { transform: translate(-50%, -16px) scale(0.92); opacity: 0; }
-      12% { transform: translate(-50%, 0) scale(1.03); opacity: 1; }
-      20% { transform: translate(-50%, 0) scale(1); opacity: 1; }
-      84% { transform: translate(-50%, 0) scale(1); opacity: 1; }
-      100% { transform: translate(-50%, -12px) scale(0.96); opacity: 0; }
+      0% { transform: translate(-50%, -14px) scale(0.94); opacity: 0; }
+      9% { transform: translate(-50%, 0) scale(1.02); opacity: 1; }
+      15% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+      88% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+      100% { transform: translate(-50%, -10px) scale(0.97); opacity: 0; }
     }
 
     @media (max-width: 560px) {
@@ -959,33 +959,6 @@
         });
       });
 
-      // Short punchy lines for floating canvas pops
-      const FLOATING_COMPLIMENTS = [
-        "sunder lagg rahi hai 🥰",
-        "you're cute",
-        "A beautiful one",
-        "how are you so cute",
-        "you're so awesome 🥰",
-        "cute cute wale",
-        "hot hot bhi",
-        "love you a lot",
-        "kiss? 😘",
-        "I LOVE YOU... A LOT",
-        "Surprise my love",
-        "cuddle bhi",
-        "pyarr karunga",
-        "stay strong merina ❤️",
-        "proud of you baby",
-        "My strong baccha",
-        "love u ❤️",
-        "ok cutie",
-        "bb jaan",
-        "my cute cute sa baccha",
-        "i miss u too",
-        "Me no cute cute… u cute cute",
-        "love your yapping baby 🥰"
-      ];
-
       // Flower types (8 distinct hand-drawn flowers!)
       const FLOWER_TYPES = ['rose', 'tulip', 'daisy', 'sunflower', 'lavender', 'sakura', 'hibiscus', 'lily'];
 
@@ -1293,7 +1266,7 @@
         if (toastTimerId) clearTimeout(toastTimerId);
         toastTimerId = setTimeout(() => {
           toastBanner.classList.remove('toast-active');
-        }, 3500);
+        }, 3900);
       }
 
       function unlockRandomLetters(count = 1, showMessage = true) {
@@ -1320,13 +1293,6 @@
         }
         updateHUD();
         return lastUnlocked;
-      }
-
-      function pickFloatingCompliment() {
-        let idx = Math.floor(Math.random() * FLOATING_COMPLIMENTS.length);
-        if (idx === lastComplimentIdx) idx = (idx + 1) % FLOATING_COMPLIMENTS.length;
-        lastComplimentIdx = idx;
-        return FLOATING_COMPLIMENTS[idx];
       }
 
       function renderCatTabs() {
@@ -1438,15 +1404,20 @@
         const fever = loveBombTimer > 0;
         const r = Math.random();
 
+        const letterOnScreen = items.some(it => it.type === 'letter');
+        // Fewer letters overall, slowly decreasing over time (12% -> 3%)
+        const letterChance = Math.max(0.03, 0.12 - elapsed * 0.0003);
+        const rainbowChance = 0.06;
+
         let type = FLOWER_TYPES[Math.floor(Math.random() * FLOWER_TYPES.length)];
         let radius = 21;
         let baseVy = 128 + Math.random() * 34;
 
-        if (r < 0.24) {
+        if (!letterOnScreen && r < letterChance) {
           type = 'letter';
           radius = 22;
           baseVy = 118 + Math.random() * 24;
-        } else if (r < 0.31) {
+        } else if (r >= letterChance && r < letterChance + rainbowChance) {
           type = 'rainbow';
           radius = 21;
           baseVy = 132 + Math.random() * 26;
@@ -2198,12 +2169,7 @@
 
         playChime(combo - 1, isSpecial);
         spawnBurst(item.x, item.y, colors, isSpecial ? 22 : 12, isSpecial ? 0.8 : 0.45);
-
-        if (isSpecial || combo % 3 === 0) {
-          spawnFloatingText(item.x, item.y - 16, pickFloatingCompliment(), isSpecial ? '#d97706' : '#e11d64', 16);
-        } else {
-          spawnFloatingText(item.x, item.y - 12, `+${totalPts}`, '#e11d64', 15);
-        }
+        spawnFloatingText(item.x, item.y - 12, `+${totalPts}`, isSpecial ? '#d97706' : '#e11d64', isSpecial ? 17 : 15);
 
         if (loveMeter >= 100 && loveBombTimer <= 0) triggerLoveBomb();
       }
