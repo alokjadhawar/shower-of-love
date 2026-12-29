@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Shower of Love — Heart Catcher</title>
+  <title>Shower of Love — For Merina</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ff4d8d'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E" />
   <style>
     :root {
@@ -13,10 +13,9 @@
       --accent: #e11d64;
       --accent-soft: #ff4d8d;
       --gold: #f59e0b;
-      --card-bg: rgba(255, 255, 255, 0.86);
+      --card-bg: rgba(255, 255, 255, 0.88);
       --card-border: rgba(255, 117, 143, 0.34);
-      --input-bg: rgba(255, 240, 245, 0.95);
-      --pill-bg: rgba(225, 29, 100, 0.06);
+      --pill-bg: rgba(225, 29, 100, 0.07);
       --shadow: 0 18px 46px -14px rgba(180, 42, 92, 0.28);
     }
 
@@ -26,10 +25,9 @@
       --ink-muted: rgba(255, 230, 239, 0.76);
       --accent: #ff5d96;
       --accent-soft: #ff4d8d;
-      --card-bg: rgba(42, 18, 34, 0.86);
+      --card-bg: rgba(42, 18, 34, 0.88);
       --card-border: rgba(255, 143, 171, 0.30);
-      --input-bg: rgba(255, 255, 255, 0.08);
-      --pill-bg: rgba(255, 143, 171, 0.12);
+      --pill-bg: rgba(255, 143, 171, 0.13);
       --shadow: 0 22px 54px -14px rgba(0, 0, 0, 0.55);
     }
 
@@ -90,7 +88,7 @@
 
     .hud-row {
       width: 100%;
-      max-width: 920px;
+      max-width: 960px;
       margin: 0 auto;
       display: flex;
       align-items: flex-start;
@@ -101,17 +99,17 @@
     .hud-right {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       pointer-events: auto;
     }
 
     .score-card {
       pointer-events: auto;
       border-radius: 16px;
-      padding: 8px 14px;
+      padding: 8px 13px;
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
     }
 
     .stat-col {
@@ -121,15 +119,15 @@
     }
 
     .stat-label {
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 10px;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--ink-muted);
     }
 
     .score-num {
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 900;
       color: var(--accent);
       font-variant-numeric: tabular-nums;
@@ -160,13 +158,21 @@
       font-variant-numeric: tabular-nums;
     }
 
-    .lives-pill {
+    .miss-pill {
       border-radius: 16px;
-      padding: 8px 11px;
+      padding: 7px 11px;
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: 6px;
       min-height: 36px;
+      font-size: 12px;
+      font-weight: 900;
+      font-variant-numeric: tabular-nums;
+    }
+    .miss-pill.danger {
+      border-color: rgba(225, 29, 72, 0.65);
+      background: rgba(255, 228, 235, 0.95);
+      color: #be123c;
     }
 
     .icon-btn {
@@ -187,7 +193,8 @@
     .icon-btn:active { transform: scale(0.95); }
     .icon-btn:focus-visible,
     .btn-love:focus-visible,
-    .btn-secondary:focus-visible {
+    .btn-secondary:focus-visible,
+    .cat-tab:focus-visible {
       outline: 2px solid var(--accent-soft);
       outline-offset: 2px;
     }
@@ -248,31 +255,32 @@
       position: fixed;
       left: 50%;
       top: 96px;
-      z-index: 30;
+      z-index: 35;
       transform: translate(-50%, -18px);
-      max-width: 90vw;
+      max-width: min(92vw, 460px);
       width: max-content;
       opacity: 0;
       pointer-events: none;
     }
 
     .toast-inner {
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 10px 16px;
-      background: rgba(255, 255, 255, 0.94);
-      border: 1px solid rgba(255, 117, 143, 0.55);
+      background: rgba(255, 255, 255, 0.96);
+      border: 1.5px solid rgba(255, 117, 143, 0.62);
       color: #5c1630;
-      box-shadow: 0 12px 30px -10px rgba(225, 29, 100, 0.35);
+      box-shadow: 0 14px 32px -10px rgba(225, 29, 100, 0.38);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 9px;
       font-size: 14px;
       font-weight: 800;
+      line-height: 1.35;
       text-align: center;
     }
 
     .toast-active {
-      animation: toastSlide 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: toastSlide 3.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     /* Overlays */
@@ -286,26 +294,26 @@
       padding: 16px;
       background: rgba(40, 12, 26, 0.18);
     }
-    .overlay-modal { z-index: 50; background: rgba(24, 8, 18, 0.42); }
+    .overlay-modal { z-index: 50; background: rgba(24, 8, 18, 0.44); }
     .overlay-start { background: transparent; }
 
     .modal-card {
       width: 100%;
-      max-width: 420px;
+      max-width: 430px;
       border-radius: 26px;
       padding: 26px 24px;
       text-align: center;
       box-shadow: var(--shadow);
       animation: popIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    .modal-card-sm { max-width: 340px; }
+    .modal-card-sm { max-width: 345px; }
     .modal-card-notes {
-      max-width: 440px;
-      max-height: 82vh;
+      max-width: 500px;
+      max-height: 84vh;
       display: flex;
       flex-direction: column;
       text-align: left;
-      padding: 22px;
+      padding: 20px;
     }
 
     .hero-badge {
@@ -357,38 +365,6 @@
       font-size: 14px;
       line-height: 1.5;
       color: var(--ink-muted);
-    }
-
-    .name-field {
-      margin-bottom: 18px;
-    }
-
-    .name-field label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--ink-muted);
-      margin-bottom: 6px;
-    }
-
-    .note-input {
-      width: 100%;
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-size: 14px;
-      font-weight: 700;
-      font-family: inherit;
-      text-align: center;
-      background: var(--input-bg);
-      border: 1px solid var(--card-border);
-      color: var(--ink);
-      user-select: text;
-      -webkit-user-select: text;
-      outline: none;
-    }
-    .note-input:focus {
-      border-color: var(--accent-soft);
-      box-shadow: 0 0 0 3px rgba(255, 77, 141, 0.2);
     }
 
     .legend-grid, .stats-grid {
@@ -473,7 +449,7 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .notes-close {
@@ -493,48 +469,85 @@
     }
     .notes-close:hover { background: var(--pill-bg); }
 
+    .cat-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      flex-shrink: 0;
+      padding-bottom: 4px;
+      margin-bottom: 10px;
+    }
+
+    .cat-tab {
+      flex-shrink: 0;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 11px;
+      font-weight: 800;
+      font-family: inherit;
+      border: 1px solid var(--card-border);
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background 140ms ease, color 140ms ease;
+    }
+    .cat-tab.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
     .notes-list {
       flex: 1;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
       padding-right: 4px;
     }
 
     .note-card {
-      border-radius: 16px;
-      padding: 12px 14px;
+      border-radius: 14px;
+      padding: 10px 13px;
       border: 1px solid var(--card-border);
       background: var(--pill-bg);
     }
     .note-card.locked {
-      opacity: 0.68;
-      background: rgba(120, 60, 85, 0.06);
+      opacity: 0.62;
+      background: rgba(120, 60, 85, 0.05);
     }
     .note-card-title {
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--accent);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
     .note-card p {
       margin: 0;
       font-size: 13px;
-      line-height: 1.48;
+      line-height: 1.45;
+      font-weight: 600;
+      user-select: text;
+      -webkit-user-select: text;
     }
 
     .notes-footer {
       margin-top: 12px;
-      padding-top: 12px;
+      padding-top: 10px;
       border-top: 1px solid var(--card-border);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 8px;
       font-size: 12px;
       color: var(--ink-muted);
+    }
+    .notes-footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
     .notes-footer-btn {
       border: none;
@@ -544,6 +557,7 @@
       font-size: 12px;
       font-family: inherit;
       cursor: pointer;
+      padding: 2px 4px;
     }
 
     @keyframes floatSlow {
@@ -565,17 +579,18 @@
     }
     @keyframes toastSlide {
       0% { transform: translate(-50%, -16px) scale(0.92); opacity: 0; }
-      14% { transform: translate(-50%, 0) scale(1.03); opacity: 1; }
-      24% { transform: translate(-50%, 0) scale(1); opacity: 1; }
-      82% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+      12% { transform: translate(-50%, 0) scale(1.03); opacity: 1; }
+      20% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+      84% { transform: translate(-50%, 0) scale(1); opacity: 1; }
       100% { transform: translate(-50%, -12px) scale(0.96); opacity: 0; }
     }
 
-    @media (max-width: 520px) {
+    @media (max-width: 560px) {
       .best-col { display: none; }
       h1 { font-size: 27px; }
       .score-num { font-size: 19px; }
       .modal-card { padding: 22px 18px; }
+      .miss-label-text { display: none; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -589,7 +604,7 @@
   </style>
 </head>
 <body>
-  <canvas id="gameCanvas" aria-label="Shower of Love heart catching game"></canvas>
+  <canvas id="gameCanvas" aria-label="Shower of Love heart catching game for Merina"></canvas>
 
   <!-- Floating HUD -->
   <header id="hud">
@@ -607,13 +622,16 @@
       </div>
 
       <div class="hud-right">
-        <div id="livesContainer" class="glass-panel lives-pill" aria-label="Lives remaining"></div>
+        <div id="missPill" class="glass-panel miss-pill" aria-label="Missed flowers and letters out of 10">
+          <span aria-hidden="true">&#127800;</span>
+          <span><span class="miss-label-text">Miss </span><span id="missValue">0/10</span></span>
+        </div>
 
-        <button id="notesBtn" type="button" class="glass-panel icon-btn" aria-label="Open unlocked love notes">
+        <button id="notesBtn" type="button" class="glass-panel icon-btn" aria-label="Open love letters and compliments">
           <svg class="svg-icon" style="color: var(--accent)" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4.2-8 5-8-5V6l8 5 8-5v2.2z"/>
           </svg>
-          <span id="notesCount">0/8</span>
+          <span id="notesCount">0/0</span>
         </button>
 
         <button id="muteBtn" type="button" class="glass-panel icon-btn" aria-label="Toggle sound">
@@ -668,30 +686,25 @@
         </svg>
       </div>
 
-      <p id="dedicationSubtitle" class="eyebrow">Made with love, for you</p>
+      <p class="eyebrow">Made with love, for Merina &#10084;&#65039;</p>
       <h1>Shower of Love</h1>
       <p class="subtitle">
-        Catch falling hearts, roses &amp; golden love letters.<br/>
-        Fill the <strong>Love Meter</strong> to set off a <strong>LOVE BOMB!</strong>
+        Catch every falling rose, tulip, daisy, sunflower, lily, sakura, hibiscus &amp; love letter — one at a time.<br/>
+        <strong>Miss 10 flowers or letters</strong> and the round ends!
       </p>
-
-      <div class="name-field">
-        <label for="sweetheartName">Who is this gift for? (optional)</label>
-        <input id="sweetheartName" type="text" maxlength="22" placeholder="e.g. My Love, Emma, Sunshine..." class="note-input" />
-      </div>
 
       <div class="legend-grid">
         <div class="legend-item">
-          <div class="legend-emoji">&#127801; &#128150;</div>
-          <div>Catch Love</div>
+          <div class="legend-emoji">&#127801; &#127803; &#127802;</div>
+          <div>8 Flower Types</div>
         </div>
         <div class="legend-item">
           <div class="legend-emoji">&#128140;</div>
-          <div>Secret Notes</div>
+          <div>Secret Lines</div>
         </div>
         <div class="legend-item">
-          <div class="legend-emoji">&#9928;&#65039;</div>
-          <div>Dodge Clouds</div>
+          <div class="legend-emoji">&#128165; &#128150;</div>
+          <div>100% Love Bomb</div>
         </div>
       </div>
 
@@ -705,7 +718,7 @@
     <div class="glass-panel modal-card modal-card-sm">
       <div style="font-size: 32px; margin-bottom: 6px;">&#128149;</div>
       <h2>Paused</h2>
-      <p class="subtitle">Take a breath, you're doing amazing.</p>
+      <p class="subtitle">Take a breath, strong girl. You're doing amazing.</p>
       <div class="btn-stack">
         <button id="resumeBtn" type="button" class="btn-love">Keep Playing</button>
         <button id="restartFromPauseBtn" type="button" class="btn-secondary">Restart</button>
@@ -717,9 +730,9 @@
   <div id="gameOverOverlay" class="overlay hidden">
     <div class="glass-panel modal-card modal-card-sm">
       <div style="font-size: 38px; margin-bottom: 6px;">&#128157;</div>
-      <h2 id="gameOverTitle">So Much Love!</h2>
+      <h2>So Much Love, Merina!</h2>
       <p id="gameOverMessage" class="subtitle">
-        No matter what the score says, you already won my whole heart.
+        You missed 10 flowers/letters — but you still already won my whole heart.
       </p>
 
       <div class="stats-grid">
@@ -740,30 +753,34 @@
       <div class="btn-stack">
         <button id="playAgainBtn" type="button" class="btn-love">Play Again</button>
         <button id="viewNotesEndBtn" type="button" class="btn-secondary">
-          Read Love Notes (<span id="endNotesCount">0/8</span>)
+          Read Love Letters (<span id="endNotesCount">0/0</span>)
         </button>
       </div>
     </div>
   </div>
 
-  <!-- Love Notes Modal -->
+  <!-- Love Letters Modal -->
   <div id="notesModal" class="overlay overlay-modal hidden">
     <div class="glass-panel modal-card modal-card-notes">
       <div class="notes-header">
         <div>
-          <h2>&#128140; Love Notes</h2>
+          <h2>&#128140; Love Letters</h2>
           <p class="subtitle" style="margin-bottom: 0; font-size: 12px;">
-            Unlock all 8 by catching letters &amp; triggering Love Bombs!
+            Catch golden letters &amp; trigger Love Bombs to reveal our lines.
           </p>
         </div>
-        <button id="closeNotesBtn" type="button" class="notes-close" aria-label="Close love notes">&times;</button>
+        <button id="closeNotesBtn" type="button" class="notes-close" aria-label="Close love letters">&times;</button>
       </div>
 
+      <div id="catTabs" class="cat-tabs" role="tablist" aria-label="Love letter categories"></div>
       <div id="notesList" class="notes-list"></div>
 
       <div class="notes-footer">
-        <span id="notesProgressLabel">0 of 8 unlocked</span>
-        <button id="closeNotesFooterBtn" type="button" class="notes-footer-btn">Back to Game</button>
+        <span id="notesProgressLabel">0 unlocked</span>
+        <div class="notes-footer-actions">
+          <button id="revealToggleBtn" type="button" class="notes-footer-btn">Peek All</button>
+          <button id="closeNotesFooterBtn" type="button" class="notes-footer-btn">Back to Game</button>
+        </div>
       </div>
     </div>
   </div>
@@ -806,37 +823,171 @@
         c.closePath();
       }
 
-      // Data
-      const COMPLIMENTS = [
-        "You're my favorite person!",
-        "So lucky to love you!",
-        "My heart skips for you!",
-        "Prettier than every rose!",
-        "Forever my safe place",
-        "You light up every room!",
-        "My favorite notification!",
-        "100/10, no notes!",
-        "Still blushing around you!",
-        "Cutest smile in the world!",
-        "Ordinary days feel magic with you!",
-        "Better than every love song!",
-        "My heart is all yours!",
-        "Infinite hugs owed!",
-        "Sweetest soul ever!",
-        "You make life sparkle!",
-        "My forever Valentine!"
+      // ============================================================
+      // All Custom Romantic & Flirty Lines ❤️
+      // ============================================================
+      const LETTER_CATEGORIES = [
+        {
+          id: 'compliments',
+          label: 'Compliments',
+          lines: [
+            "app bhaut achi dikti ho, i wana know you",
+            "sunder lagg rahi hai 🥰🥰🥰",
+            "aww my baby kita pyara lagg raha hau....",
+            "you're cute",
+            "kita cute lagg raha hai mera baccha",
+            "A beautiful one",
+            "you are more attractive when you yappp",
+            "love your yapping baby 🥰🥰🥰",
+            "You're cute",
+            "how are you so cute",
+            "its sooooooo cute",
+            "you're so awesome 🥰🥰🥰",
+            "cute 🤭",
+            "cute cute wale",
+            "hot hot bhi"
+          ]
+        },
+        {
+          id: 'romantic',
+          label: 'Romantic',
+          lines: [
+            "love you a lot",
+            "so when are we going on date... wana do it now or after exam...",
+            "baby miss you mama",
+            "come hug meet and go simple",
+            "kiss?",
+            "btw I have planned a date on sunday",
+            "😘😋",
+            "I too miss you",
+            "I miss the way you come and act like baby",
+            "I miss it i wana see",
+            "I LOVE YOU... A LOT",
+            "Surprise my love",
+            "Btw I missed you a lot",
+            "I miss your voice so much 😭😭😭",
+            "even i missed you...",
+            "Btw so ja na pls, jaldi uthna. I miss you yarr",
+            "I too miss you a lot",
+            "Me tho bhaut jyada pyar karta hu",
+            "😘😘😘",
+            "Btw just joking tu tho meri pyari bacchi hai",
+            "tu tho mera pyara bacha hai",
+            "I miss you a lot bolna tha",
+            "love you a lot",
+            "okay bye bye padai karo, love you a lot",
+            "love you 🥰🥰"
+          ]
+        },
+        {
+          id: 'cuddly',
+          label: 'Cuddly & Flirty',
+          lines: [
+            "I miss missi you",
+            "miss you so so much",
+            "I wana hug you tightly",
+            "cuddle bhi",
+            "pyarr karunga",
+            "I wana kiss you and squeez you in my arma",
+            "Idk I wana just hug you, bhaut jyada intense feel ho raha hai",
+            "esa lagg raha ki me auu aur hug karu and pure face pe kisi karu aur saap ke jese let ke ek dusare ko lapat le aur bhaut sara cuddle kare",
+            "👉👈🤭🤭🤭",
+            "btw your face in vedio call is flashing before my eyes and I miss you more",
+            "Good night baby girl",
+            "Lots and lots of love 💕💕💕💕",
+            "Dekh lo whatever makees you feel better jake aoo, dress up karo tho mujhe photos bhejna wear cute and hot clothes pls pls pls",
+            "Thand ho tho warm pheno but I meant sexy"
+          ]
+        },
+        {
+          id: 'supportive',
+          label: 'Supportive',
+          lines: [
+            "stay strong merina i believe in you",
+            "proud of you",
+            "proud of you baby",
+            "tu mera strong baccha hai na",
+            "My strong baccha",
+            "Me very proud of you, strong girl",
+            "very very proud of you baccha",
+            "mene tere saree photos bhaut bhar dekhe"
+          ]
+        },
+        {
+          id: 'merina',
+          label: "Merina's Lines ❤️",
+          lines: [
+            "😘😘😘😘",
+            "love u",
+            "Baby baby babayyyy ohhhhhh",
+            "❤️❤️",
+            "ok 😘😘😘",
+            "bye babe",
+            "😋😘😘",
+            "yes baby",
+            "mama misses u too",
+            "❤️❤️",
+            "Ok love love love love",
+            "my cute cute sa baccha",
+            "are u asking me on a date?",
+            "❤️❤️",
+            "😘🫣",
+            "we missi missi eu",
+            "cute cute",
+            "cute",
+            "❤️👈❤️❤️❤️❤️❤️",
+            "❤️",
+            "ok cutie",
+            "bb jaan",
+            "Me no cute cute… u cute cute",
+            "i miss u too",
+            "❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️❤️",
+            "❤️",
+            "🙂‍↕️🥺",
+            "😭❤️",
+            "cute",
+            "hot u mean sexy or warm"
+          ]
+        }
       ];
 
-      const LOVE_NOTES = [
-        { title: "Note #1 — The Best Part", body: "No matter how busy or loud the day gets, thinking of you makes everything softer and brighter." },
-        { title: "Note #2 — Little Things", body: "I love the way you laugh, the way your eyes light up when you're excited, and how effortlessly you make me smile." },
-        { title: "Note #3 — My Favorite Place", body: "Home isn't a place on a map—it's literally wherever I get to be next to you." },
-        { title: "Note #4 — Always Rooting", body: "You are stronger, kinder, and more wonderful than you even realize. I'm your biggest fan forever." },
-        { title: "Note #5 — Sweetest Memory", body: "Every ordinary moment with you somehow turns into a memory I want to replay a thousand times." },
-        { title: "Note #6 — Official Coupon", body: "Good for: one huge bear hug, one cozy cuddle session, and me listening to anything you want to talk about." },
-        { title: "Note #7 — My Promise", body: "I'll keep showing up for you with patience, laughter, and way too many hearts—just like this game." },
-        { title: "Note #8 — All My Love", body: "If I had to live this life all over again, I'd still find you sooner just so I could love you longer." }
+      // Flatten all lines into a master list for unlocking & random love letters
+      const ALL_LETTERS = [];
+      LETTER_CATEGORIES.forEach(cat => {
+        cat.lines.forEach(text => {
+          ALL_LETTERS.push({ catId: cat.id, catLabel: cat.label, text });
+        });
+      });
+
+      // Short punchy lines for floating canvas pops
+      const FLOATING_COMPLIMENTS = [
+        "sunder lagg rahi hai 🥰",
+        "you're cute",
+        "A beautiful one",
+        "how are you so cute",
+        "you're so awesome 🥰",
+        "cute cute wale",
+        "hot hot bhi",
+        "love you a lot",
+        "kiss? 😘",
+        "I LOVE YOU... A LOT",
+        "Surprise my love",
+        "cuddle bhi",
+        "pyarr karunga",
+        "stay strong merina ❤️",
+        "proud of you baby",
+        "My strong baccha",
+        "love u ❤️",
+        "ok cutie",
+        "bb jaan",
+        "my cute cute sa baccha",
+        "i miss u too",
+        "Me no cute cute… u cute cute",
+        "love your yapping baby 🥰"
       ];
+
+      // Flower types (8 distinct hand-drawn flowers!)
+      const FLOWER_TYPES = ['rose', 'tulip', 'daisy', 'sunflower', 'lavender', 'sakura', 'hibiscus', 'lily'];
 
       // DOM elements
       const canvas = document.getElementById('gameCanvas');
@@ -845,7 +996,8 @@
       const scoreValueEl = document.getElementById('scoreValue');
       const bestValueEl = document.getElementById('bestValue');
       const comboBadgeEl = document.getElementById('comboBadge');
-      const livesContainerEl = document.getElementById('livesContainer');
+      const missPillEl = document.getElementById('missPill');
+      const missValueEl = document.getElementById('missValue');
       const loveBarEl = document.getElementById('loveBar');
       const loveLabelEl = document.getElementById('loveLabel');
       const notesBtn = document.getElementById('notesBtn');
@@ -861,8 +1013,6 @@
       const toastText = document.getElementById('toastText');
 
       const startOverlay = document.getElementById('startOverlay');
-      const dedicationSubtitle = document.getElementById('dedicationSubtitle');
-      const sweetheartNameInput = document.getElementById('sweetheartName');
       const startBtn = document.getElementById('startBtn');
 
       const pauseOverlay = document.getElementById('pauseOverlay');
@@ -870,7 +1020,6 @@
       const restartFromPauseBtn = document.getElementById('restartFromPauseBtn');
 
       const gameOverOverlay = document.getElementById('gameOverOverlay');
-      const gameOverTitle = document.getElementById('gameOverTitle');
       const gameOverMessage = document.getElementById('gameOverMessage');
       const finalScoreEl = document.getElementById('finalScore');
       const finalBestEl = document.getElementById('finalBest');
@@ -880,26 +1029,32 @@
       const endNotesCountEl = document.getElementById('endNotesCount');
 
       const notesModal = document.getElementById('notesModal');
+      const catTabsEl = document.getElementById('catTabs');
       const notesListEl = document.getElementById('notesList');
       const notesProgressLabel = document.getElementById('notesProgressLabel');
+      const revealToggleBtn = document.getElementById('revealToggleBtn');
       const closeNotesBtn = document.getElementById('closeNotesBtn');
       const closeNotesFooterBtn = document.getElementById('closeNotesFooterBtn');
 
       // Persistent state
-      const STORAGE_KEY_BEST = 'shower_of_love_best_v1';
-      const STORAGE_KEY_NOTES = 'shower_of_love_notes_v1';
-      const STORAGE_KEY_NAME = 'shower_of_love_name_v1';
+      const STORAGE_KEY_BEST = 'shower_of_love_merina_best_v2';
+      const STORAGE_KEY_NOTES = 'shower_of_love_merina_notes_v2';
 
       let bestScore = Number(safeGet(STORAGE_KEY_BEST)) || 0;
       let unlockedNotes = new Set();
       try {
         const parsed = JSON.parse(safeGet(STORAGE_KEY_NOTES) || '[]');
-        if (Array.isArray(parsed)) unlockedNotes = new Set(parsed);
+        if (Array.isArray(parsed)) {
+          parsed.forEach(idx => {
+            if (Number.isInteger(idx) && idx >= 0 && idx < ALL_LETTERS.length) unlockedNotes.add(idx);
+          });
+        }
       } catch {
         unlockedNotes = new Set();
       }
-      let sweetheartName = (safeGet(STORAGE_KEY_NAME) || '').trim();
       let muted = false;
+      let activeCategoryId = 'all';
+      let peekAll = false;
 
       const prefersReducedMotion = Boolean(
         window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -982,21 +1137,21 @@
         });
       }
 
-      function playBonkSound() {
+      function playMissSound() {
         const ac = ensureAudio();
         if (!ac) return;
         const now = ac.currentTime;
         const osc = ac.createOscillator();
         const gain = ac.createGain();
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(220, now);
-        osc.frequency.exponentialRampToValueAtTime(110, now + 0.22);
-        gain.gain.setValueAtTime(0.13, now);
-        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+        osc.frequency.setValueAtTime(250, now);
+        osc.frequency.exponentialRampToValueAtTime(140, now + 0.18);
+        gain.gain.setValueAtTime(0.09, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.2);
         osc.connect(gain);
         gain.connect(ac.destination);
         osc.start(now);
-        osc.stop(now + 0.26);
+        osc.stop(now + 0.22);
       }
 
       // Canvas sizing & backdrop
@@ -1031,7 +1186,7 @@
             alpha: 0.06 + Math.random() * 0.1
           });
         }
-        for (let i = 0; i < 14; i++) {
+        for (let i = 0; i < 16; i++) {
           bgPetals.push({
             x: Math.random() * width,
             y: Math.random() * height,
@@ -1045,13 +1200,13 @@
         }
       }
 
-      const MAX_LIVES = 5;
+      const MAX_MISSES = 10;
       const player = {
         x: 400,
         y: 500,
         targetX: 400,
         vx: 0,
-        halfW: 48,
+        halfW: 50,
         height: 44,
         tilt: 0,
         squash: 1
@@ -1075,13 +1230,12 @@
       let running = false;
       let paused = false;
       let score = 0;
-      let lives = 3;
+      let misses = 0;
       let combo = 0;
       let loveMeter = 0;
       let loveBombTimer = 0;
       let loveBombsTriggered = 0;
       let elapsed = 0;
-      let spawnTimer = 0.5;
       let screenShake = 0;
       let bombFlash = 0;
       let lastComplimentIdx = -1;
@@ -1096,37 +1250,6 @@
       let pointerActive = false;
 
       // UI Helpers
-      function updateDedicationText() {
-        if (sweetheartName) {
-          dedicationSubtitle.textContent = `Made with love, for ${sweetheartName}`;
-          document.title = `Shower of Love — For ${sweetheartName}`;
-        } else {
-          dedicationSubtitle.textContent = 'Made with love, for you';
-          document.title = 'Shower of Love — Heart Catcher';
-        }
-      }
-
-      function saveName(val) {
-        sweetheartName = val.trim();
-        safeSet(STORAGE_KEY_NAME, sweetheartName);
-        updateDedicationText();
-      }
-
-      function renderLives() {
-        livesContainerEl.innerHTML = '';
-        const visibleSlots = Math.max(3, lives);
-        for (let i = 0; i < Math.min(MAX_LIVES, visibleSlots); i++) {
-          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-          svg.setAttribute('viewBox', '0 0 24 24');
-          svg.setAttribute('class', 'svg-icon');
-          svg.setAttribute('fill', i < lives ? '#ff3b7a' : 'rgba(180,120,145,0.28)');
-          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-          path.setAttribute('d', 'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z');
-          svg.appendChild(path);
-          livesContainerEl.appendChild(svg);
-        }
-      }
-
       function getComboMultiplier() {
         if (combo >= 15) return 5;
         if (combo >= 9) return 3;
@@ -1137,6 +1260,8 @@
       function updateHUD() {
         scoreValueEl.textContent = score.toLocaleString();
         bestValueEl.textContent = bestScore.toLocaleString();
+        missValueEl.textContent = `${misses}/${MAX_MISSES}`;
+        missPillEl.classList.toggle('danger', misses >= 7);
 
         const mult = getComboMultiplier();
         if (mult > 1) {
@@ -1155,10 +1280,9 @@
           loveLabelEl.textContent = loveMeter >= 80 ? 'Almost Ready!' : 'Love Meter';
         }
 
-        const countLabel = `${unlockedNotes.size}/${LOVE_NOTES.length}`;
+        const countLabel = `${unlockedNotes.size}/${ALL_LETTERS.length}`;
         notesCountEl.textContent = countLabel;
         endNotesCountEl.textContent = countLabel;
-        renderLives();
       }
 
       function showToast(message) {
@@ -1169,45 +1293,78 @@
         if (toastTimerId) clearTimeout(toastTimerId);
         toastTimerId = setTimeout(() => {
           toastBanner.classList.remove('toast-active');
-        }, 3100);
+        }, 3500);
       }
 
-      function unlockNextNote(prefix = '') {
-        const nextIdx = LOVE_NOTES.findIndex((_, i) => !unlockedNotes.has(i));
-        if (nextIdx === -1) {
-          const randNote = LOVE_NOTES[Math.floor(Math.random() * LOVE_NOTES.length)];
-          showToast(prefix ? `${prefix}${randNote.title}` : randNote.title);
-          return;
+      function unlockRandomLetters(count = 1, showMessage = true) {
+        const lockedIndices = [];
+        for (let i = 0; i < ALL_LETTERS.length; i++) {
+          if (!unlockedNotes.has(i)) lockedIndices.push(i);
         }
-        unlockedNotes.add(nextIdx);
-        safeSet(STORAGE_KEY_NOTES, JSON.stringify([...unlockedNotes]));
-        const note = LOVE_NOTES[nextIdx];
-        const tag = sweetheartName ? `For ${sweetheartName} — ` : '';
-        showToast(`${prefix || tag}Unlocked ${note.title}!`);
+
+        let lastUnlocked = null;
+        if (lockedIndices.length > 0) {
+          for (let k = 0; k < count && lockedIndices.length > 0; k++) {
+            const pickPos = Math.floor(Math.random() * lockedIndices.length);
+            const idx = lockedIndices.splice(pickPos, 1)[0];
+            unlockedNotes.add(idx);
+            lastUnlocked = ALL_LETTERS[idx];
+          }
+          safeSet(STORAGE_KEY_NOTES, JSON.stringify([...unlockedNotes]));
+        } else {
+          lastUnlocked = ALL_LETTERS[Math.floor(Math.random() * ALL_LETTERS.length)];
+        }
+
+        if (showMessage && lastUnlocked) {
+          showToast(lastUnlocked.text);
+        }
         updateHUD();
+        return lastUnlocked;
       }
 
-      function pickCompliment() {
-        let idx = Math.floor(Math.random() * COMPLIMENTS.length);
-        if (idx === lastComplimentIdx) idx = (idx + 1) % COMPLIMENTS.length;
+      function pickFloatingCompliment() {
+        let idx = Math.floor(Math.random() * FLOATING_COMPLIMENTS.length);
+        if (idx === lastComplimentIdx) idx = (idx + 1) % FLOATING_COMPLIMENTS.length;
         lastComplimentIdx = idx;
-        return COMPLIMENTS[idx];
+        return FLOATING_COMPLIMENTS[idx];
+      }
+
+      function renderCatTabs() {
+        catTabsEl.innerHTML = '';
+        const tabs = [{ id: 'all', label: `All (${ALL_LETTERS.length})` }].concat(
+          LETTER_CATEGORIES.map(c => ({ id: c.id, label: c.label }))
+        );
+        tabs.forEach(t => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `cat-tab${activeCategoryId === t.id ? ' active' : ''}`;
+          btn.textContent = t.label;
+          btn.addEventListener('click', () => {
+            activeCategoryId = t.id;
+            renderCatTabs();
+            renderNotesModal();
+          });
+          catTabsEl.appendChild(btn);
+        });
       }
 
       function renderNotesModal() {
         notesListEl.innerHTML = '';
-        LOVE_NOTES.forEach((note, idx) => {
-          const isUnlocked = unlockedNotes.has(idx);
+        ALL_LETTERS.forEach((item, idx) => {
+          if (activeCategoryId !== 'all' && item.catId !== activeCategoryId) return;
+          const visible = peekAll || unlockedNotes.has(idx);
           const card = document.createElement('div');
-          card.className = isUnlocked ? 'note-card' : 'note-card locked';
-          if (isUnlocked) {
-            card.innerHTML = `<div class="note-card-title">${note.title}</div><p>${note.body}</p>`;
+          card.className = visible ? 'note-card' : 'note-card locked';
+          if (visible) {
+            card.innerHTML = `<div class="note-card-title">${item.catLabel}</div><p></p>`;
+            card.querySelector('p').textContent = item.text;
           } else {
-            card.innerHTML = `<div class="note-card-title">&#128274; ${note.title}</div><p>Catch golden love letters or fill the Love Meter to reveal.</p>`;
+            card.innerHTML = `<div class="note-card-title">&#128274; ${item.catLabel}</div><p>Catch golden love letters to reveal this line.</p>`;
           }
           notesListEl.appendChild(card);
         });
-        notesProgressLabel.textContent = `${unlockedNotes.size} of ${LOVE_NOTES.length} unlocked`;
+        notesProgressLabel.textContent = `${unlockedNotes.size} of ${ALL_LETTERS.length} unlocked`;
+        revealToggleBtn.textContent = peekAll ? 'Hide Locked' : 'Peek All';
       }
 
       // Particles & Love Bomb
@@ -1234,14 +1391,14 @@
 
       function spawnFloatingText(x, y, text, color = '#e11d64', size = 16) {
         floatingTexts.push({
-          x: Math.max(76, Math.min(width - 76, x)),
+          x: Math.max(82, Math.min(width - 82, x)),
           y,
           vy: -68,
           text,
           color,
           size,
           life: 0,
-          maxLife: 1.15
+          maxLife: 1.2
         });
       }
 
@@ -1253,92 +1410,64 @@
         if (!prefersReducedMotion) screenShake = 11;
         playLoveBombSound();
 
-        items.forEach(item => {
-          if (item.type === 'cloud') {
-            item.type = 'rainbow';
-            item.radius = 22;
-            item.vy = Math.abs(item.vy) * 0.85;
-            spawnBurst(item.x, item.y, ['#ffd166', '#ff4d8d', '#a78bfa'], 10, 0.8);
-          }
-        });
-
         rings.push({ x: player.x, y: player.y - 10, r: 20, maxR: Math.max(width, height) * 0.75, life: 0, maxLife: 0.85 });
-        spawnBurst(width / 2, height * 0.42, ['#ff4d8d', '#ff8fab', '#ffd166', '#fb7185', '#c084fc'], 42, 0.75, 1.45);
+        spawnBurst(width / 2, height * 0.42, ['#ff4d8d', '#ff8fab', '#ffd166', '#fb7185', '#c084fc'], 44, 0.78, 1.45);
+        spawnFloatingText(width / 2, height * 0.36, 'LOVE BOMB FOR MERINA!', '#ff2d78', Math.min(28, Math.max(18, width * 0.058)));
 
-        const banner = sweetheartName ? `LOVE BOMB FOR ${sweetheartName.toUpperCase()}!` : 'LOVE BOMB!';
-        spawnFloatingText(width / 2, height * 0.36, banner, '#ff2d78', Math.min(30, Math.max(18, width * 0.06)));
-
-        for (let i = 0; i < 10; i++) {
-          items.push({
-            type: i % 3 === 0 ? 'rose' : 'heart_pink',
-            x: 36 + Math.random() * Math.max(20, width - 72),
-            y: -25 - Math.random() * 240,
-            vy: 155 + Math.random() * 75,
-            vx: (Math.random() - 0.5) * 35,
-            rot: (Math.random() - 0.5) * 0.6,
-            vrot: (Math.random() - 0.5) * 1.8,
-            radius: 19,
-            swayPhase: Math.random() * Math.PI * 2,
-            swayAmp: 22
-          });
-        }
-
-        unlockNextNote('LOVE BOMB! ');
+        unlockRandomLetters(3, true);
         updateHUD();
       }
 
-      function spawnItem() {
-        const margin = 36;
+      // Single-stream spawning: ONLY ONE item at a time on a horizontal line!
+      function canSpawnNext() {
+        if (items.length === 0) return true;
+        // Find the highest (smallest y) active falling item
+        let minY = Infinity;
+        for (let i = 0; i < items.length; i++) {
+          if (items[i].y < minY) minY = items[i].y;
+        }
+        // Strict single-line spacing so no two items sit on the same line
+        const minGap = loveBombTimer > 0 ? Math.max(115, height * 0.22) : Math.max(165, height * 0.31);
+        return minY >= minGap;
+      }
+
+      function spawnOneItem() {
+        const margin = 44;
         const x = margin + Math.random() * Math.max(20, width - margin * 2);
-        const speedScale = 1 + Math.min(elapsed * 0.012, 0.95);
+        const speedScale = 1 + Math.min(elapsed * 0.0085, 0.78);
         const fever = loveBombTimer > 0;
         const r = Math.random();
 
-        let type = 'heart_pink';
-        let radius = 19;
-        let baseVy = 128 + Math.random() * 58;
+        let type = FLOWER_TYPES[Math.floor(Math.random() * FLOWER_TYPES.length)];
+        let radius = 21;
+        let baseVy = 128 + Math.random() * 34;
 
-        if (!fever && r < Math.min(0.24, 0.13 + elapsed * 0.0018)) {
-          type = 'cloud';
-          radius = 24;
-          baseVy = 140 + Math.random() * 68;
-        } else if (r < 0.29 && !fever) {
+        if (r < 0.24) {
           type = 'letter';
-          radius = 21;
-          baseVy = 115 + Math.random() * 35;
-        } else if (r < 0.33) {
+          radius = 22;
+          baseVy = 118 + Math.random() * 24;
+        } else if (r < 0.31) {
           type = 'rainbow';
           radius = 21;
-          baseVy = 135 + Math.random() * 45;
-        } else if (r < 0.48) {
-          type = 'heart_ruby';
-          radius = 20;
-        } else if (r < 0.64) {
-          type = 'rose';
-          radius = 20;
-        } else if (r < 0.78) {
-          type = 'tulip';
-          radius = 19;
-        } else if (r < 0.90) {
-          type = 'daisy';
-          radius = 19;
+          baseVy = 132 + Math.random() * 26;
         }
 
         items.push({
           type,
           x,
           y: -36,
-          vy: baseVy * (fever ? 1.18 : speedScale),
-          vx: 0,
-          rot: (Math.random() - 0.5) * 0.4,
-          vrot: (Math.random() - 0.5) * (type === 'cloud' ? 0.3 : 1.5),
+          vy: baseVy * (fever ? 1.15 : speedScale),
+          rot: (Math.random() - 0.5) * 0.35,
+          vrot: (Math.random() - 0.5) * 1.15,
           radius,
           swayPhase: Math.random() * Math.PI * 2,
-          swayAmp: type === 'cloud' ? 14 : 26
+          swayAmp: 18
         });
       }
 
-      // Vector drawings
+      // ============================================================
+      // Vector Drawings: Hearts, Letter, and 8 Distinct Flowers!
+      // ============================================================
       function drawHeartPath(c, x, y, size) {
         c.beginPath();
         const top = size * 0.3;
@@ -1435,7 +1564,7 @@
           c.save();
           c.rotate(a);
           c.beginPath();
-          c.ellipse(size * 0.45, 0, size * 0.34, size * 0.17, 0, 0, Math.PI * 2);
+          c.ellipse(size * 0.48, 0, size * 0.36, size * 0.18, 0, 0, Math.PI * 2);
           c.fill();
           c.stroke();
           c.restore();
@@ -1450,12 +1579,170 @@
         c.fill();
       }
 
+      function drawSunflower(c, size) {
+        // Back petals
+        c.fillStyle = '#f59e0b';
+        for (let i = 0; i < 12; i++) {
+          const a = (i / 12) * Math.PI * 2;
+          c.save();
+          c.rotate(a);
+          c.beginPath();
+          c.ellipse(size * 0.58, 0, size * 0.36, size * 0.15, 0, 0, Math.PI * 2);
+          c.fill();
+          c.restore();
+        }
+        // Front petals
+        c.fillStyle = '#ffd166';
+        for (let i = 0; i < 12; i++) {
+          const a = (i / 12) * Math.PI * 2 + Math.PI / 12;
+          c.save();
+          c.rotate(a);
+          c.beginPath();
+          c.ellipse(size * 0.52, 0, size * 0.32, size * 0.13, 0, 0, Math.PI * 2);
+          c.fill();
+          c.restore();
+        }
+        // Center disk
+        c.fillStyle = '#6c3c1b';
+        c.beginPath();
+        c.arc(0, 0, size * 0.34, 0, Math.PI * 2);
+        c.fill();
+        c.fillStyle = '#4e2a12';
+        for (let i = 0; i < 6; i++) {
+          const a = (i / 6) * Math.PI * 2;
+          c.beginPath();
+          c.arc(Math.cos(a) * size * 0.16, Math.sin(a) * size * 0.16, 1.8, 0, Math.PI * 2);
+          c.fill();
+        }
+      }
+
+      function drawLavender(c, size) {
+        // Stem
+        c.strokeStyle = '#52b788';
+        c.lineWidth = 3;
+        c.lineCap = 'round';
+        c.beginPath();
+        c.moveTo(0, -size * 0.85);
+        c.lineTo(0, size * 0.95);
+        c.stroke();
+
+        // Small leaves
+        c.fillStyle = '#40916c';
+        c.beginPath();
+        c.ellipse(-size * 0.25, size * 0.62, size * 0.26, size * 0.1, -0.5, 0, Math.PI * 2);
+        c.ellipse(size * 0.25, size * 0.52, size * 0.26, size * 0.1, 0.5, 0, Math.PI * 2);
+        c.fill();
+
+        // Florets stacked along stem
+        const colors = ['#7c3aed', '#a78bfa', '#c4b5fd'];
+        for (let i = 0; i < 6; i++) {
+          const y = -size * 0.72 + i * size * 0.19;
+          c.fillStyle = colors[i % colors.length];
+          c.beginPath();
+          c.ellipse(-size * 0.14, y, size * 0.19, size * 0.11, -0.4, 0, Math.PI * 2);
+          c.ellipse(size * 0.14, y, size * 0.19, size * 0.11, 0.4, 0, Math.PI * 2);
+          c.fill();
+        }
+        c.fillStyle = '#a78bfa';
+        c.beginPath();
+        c.arc(0, -size * 0.88, size * 0.14, 0, Math.PI * 2);
+        c.fill();
+      }
+
+      function drawSakura(c, size) {
+        // 5 soft notched cherry blossom petals
+        for (let i = 0; i < 5; i++) {
+          const a = (i / 5) * Math.PI * 2 - Math.PI / 2;
+          c.save();
+          c.rotate(a);
+          c.fillStyle = i % 2 === 0 ? '#ffc2d1' : '#ffb3c6';
+          c.strokeStyle = '#ff8fab';
+          c.lineWidth = 1;
+          c.beginPath();
+          c.moveTo(0, 0);
+          c.quadraticCurveTo(-size * 0.36, -size * 0.48, -size * 0.12, -size * 0.84);
+          c.lineTo(0, -size * 0.68);
+          c.lineTo(size * 0.12, -size * 0.84);
+          c.quadraticCurveTo(size * 0.36, -size * 0.48, 0, 0);
+          c.fill();
+          c.stroke();
+          c.restore();
+        }
+        // Center & golden stamens
+        c.fillStyle = '#e11d64';
+        c.beginPath();
+        c.arc(0, 0, size * 0.18, 0, Math.PI * 2);
+        c.fill();
+        c.fillStyle = '#ffd166';
+        for (let i = 0; i < 5; i++) {
+          const a = (i / 5) * Math.PI * 2;
+          c.beginPath();
+          c.arc(Math.cos(a) * size * 0.28, Math.sin(a) * size * 0.28, 2.2, 0, Math.PI * 2);
+          c.fill();
+        }
+      }
+
+      function drawHibiscus(c, size) {
+        for (let i = 0; i < 5; i++) {
+          const a = (i / 5) * Math.PI * 2;
+          c.save();
+          c.rotate(a);
+          c.fillStyle = i % 2 === 0 ? '#f43f5e' : '#fb7185';
+          c.beginPath();
+          c.ellipse(0, -size * 0.48, size * 0.34, size * 0.42, 0, 0, Math.PI * 2);
+          c.fill();
+          c.restore();
+        }
+        c.fillStyle = '#9f1239';
+        c.beginPath();
+        c.arc(0, 0, size * 0.2, 0, Math.PI * 2);
+        c.fill();
+        // Long golden stamen pistil
+        c.strokeStyle = '#fde047';
+        c.lineWidth = 2.6;
+        c.lineCap = 'round';
+        c.beginPath();
+        c.moveTo(0, 0);
+        c.quadraticCurveTo(size * 0.15, -size * 0.3, size * 0.32, -size * 0.56);
+        c.stroke();
+        c.fillStyle = '#f59e0b';
+        c.beginPath();
+        c.arc(size * 0.32, -size * 0.56, 3.2, 0, Math.PI * 2);
+        c.fill();
+      }
+
+      function drawLily(c, size) {
+        // 6 pointed starry ivory-blush petals
+        for (let i = 0; i < 6; i++) {
+          const a = (i / 6) * Math.PI * 2;
+          c.save();
+          c.rotate(a);
+          c.fillStyle = i % 2 === 0 ? '#fff5f8' : '#ffe4ee';
+          c.strokeStyle = '#ff9ebb';
+          c.lineWidth = 1.2;
+          c.beginPath();
+          c.moveTo(0, 0);
+          c.quadraticCurveTo(-size * 0.24, -size * 0.44, 0, -size * 0.88);
+          c.quadraticCurveTo(size * 0.24, -size * 0.44, 0, 0);
+          c.fill();
+          c.stroke();
+          c.restore();
+        }
+        c.fillStyle = '#f59e0b';
+        for (let i = 0; i < 4; i++) {
+          const a = (i / 4) * Math.PI * 2 + 0.4;
+          c.beginPath();
+          c.arc(Math.cos(a) * size * 0.18, Math.sin(a) * size * 0.18, 2.3, 0, Math.PI * 2);
+          c.fill();
+        }
+      }
+
       function drawLoveLetter(c, size) {
-        const w = size * 1.95;
-        const h = size * 1.32;
+        const w = size * 2.0;
+        const h = size * 1.36;
         c.save();
-        c.shadowColor = 'rgba(255, 209, 102, 0.75)';
-        c.shadowBlur = 14;
+        c.shadowColor = 'rgba(255, 209, 102, 0.8)';
+        c.shadowBlur = 15;
         c.fillStyle = '#fff8e7';
         c.strokeStyle = '#f4a261';
         c.lineWidth = 2;
@@ -1472,55 +1759,7 @@
         c.lineWidth = 1.8;
         c.stroke();
 
-        drawHeart(c, 0, h * 0.06, size * 0.7, '#e11d64', true, 'rgba(225,29,100,0.45)');
-        c.restore();
-      }
-
-      function drawGrumpyCloud(c, size) {
-        c.save();
-        c.strokeStyle = '#60a5fa';
-        c.lineWidth = 2;
-        c.lineCap = 'round';
-        const dropOffset = (performance.now() * 0.04) % 10;
-        for (let i = -1; i <= 1; i++) {
-          const rx = i * 9;
-          const ry = size * 0.52 + dropOffset + (i === 0 ? 4 : 0);
-          c.beginPath();
-          c.moveTo(rx, ry);
-          c.lineTo(rx - 2, ry + 6);
-          c.stroke();
-        }
-
-        c.fillStyle = '#5b4b6b';
-        c.shadowColor = 'rgba(70, 40, 95, 0.45)';
-        c.shadowBlur = 10;
-        c.beginPath();
-        c.arc(-size * 0.42, size * 0.08, size * 0.44, 0, Math.PI * 2);
-        c.arc(size * 0.42, size * 0.08, size * 0.44, 0, Math.PI * 2);
-        c.arc(0, -size * 0.16, size * 0.54, 0, Math.PI * 2);
-        c.fill();
-        safeRoundRect(c, -size * 0.55, size * 0.05, size * 1.1, size * 0.44, 10);
-        c.fill();
-        c.shadowBlur = 0;
-
-        c.fillStyle = '#f8fafc';
-        c.beginPath();
-        c.arc(-size * 0.22, size * 0.04, 2.8, 0, Math.PI * 2);
-        c.arc(size * 0.22, size * 0.04, 2.8, 0, Math.PI * 2);
-        c.fill();
-
-        c.strokeStyle = '#e2e8f0';
-        c.lineWidth = 2;
-        c.beginPath();
-        c.moveTo(-size * 0.34, -size * 0.12);
-        c.lineTo(-size * 0.12, -size * 0.04);
-        c.moveTo(size * 0.34, -size * 0.12);
-        c.lineTo(size * 0.12, -size * 0.04);
-        c.stroke();
-
-        c.beginPath();
-        c.arc(0, size * 0.28, 5, Math.PI * 1.15, Math.PI * 1.85);
-        c.stroke();
+        drawHeart(c, 0, h * 0.06, size * 0.72, '#e11d64', true, 'rgba(225,29,100,0.45)');
         c.restore();
       }
 
@@ -1534,25 +1773,25 @@
 
         const fever = loveBombTimer > 0;
         if (fever) {
-          const glow = c.createRadialGradient(0, 0, 10, 0, 0, 76);
-          glow.addColorStop(0, 'rgba(255, 77, 141, 0.42)');
-          glow.addColorStop(0.55, 'rgba(255, 209, 102, 0.22)');
+          const glow = c.createRadialGradient(0, 0, 10, 0, 0, 78);
+          glow.addColorStop(0, 'rgba(255, 77, 141, 0.44)');
+          glow.addColorStop(0.55, 'rgba(255, 209, 102, 0.24)');
           glow.addColorStop(1, 'rgba(255, 77, 141, 0)');
           c.fillStyle = glow;
           c.beginPath();
-          c.arc(0, 0, 76, 0, Math.PI * 2);
+          c.arc(0, 0, 78, 0, Math.PI * 2);
           c.fill();
         }
 
         c.fillStyle = darkMode ? 'rgba(0,0,0,0.32)' : 'rgba(140, 50, 80, 0.16)';
         c.beginPath();
-        c.ellipse(0, 26, 46, 8, 0, 0, Math.PI * 2);
+        c.ellipse(0, 26, 48, 8, 0, 0, Math.PI * 2);
         c.fill();
 
         c.strokeStyle = '#c48a5b';
         c.lineWidth = 6;
         c.beginPath();
-        c.arc(0, -14, 34, Math.PI, 0, false);
+        c.arc(0, -14, 35, Math.PI, 0, false);
         c.stroke();
 
         const wTop = player.halfW * 1.92;
@@ -1611,7 +1850,7 @@
 
         c.save();
         c.translate(-wTop / 2 + 10, -18);
-        drawDaisy(c, 8.5);
+        drawSakura(c, 9.5);
         c.restore();
 
         c.save();
@@ -1719,22 +1958,20 @@
           ctx.translate(item.x, item.y);
           ctx.rotate(item.rot);
           switch (item.type) {
-            case 'heart_pink':
-              drawHeart(ctx, 0, 0, 32, '#ff6b9d', true, 'rgba(255,107,157,0.45)');
-              break;
-            case 'heart_ruby':
-              drawHeart(ctx, 0, 0, 34, '#e11d64', true, 'rgba(225,29,100,0.45)');
-              break;
             case 'rainbow': {
               const hue = (performance.now() * 0.25) % 360;
               drawHeart(ctx, 0, 0, 36, `hsl(${hue}, 92%, 64%)`, true, `hsl(${hue}, 95%, 70%)`);
               break;
             }
-            case 'rose': drawRose(ctx, 18); break;
-            case 'tulip': drawTulip(ctx, 18); break;
-            case 'daisy': drawDaisy(ctx, 18); break;
-            case 'letter': drawLoveLetter(ctx, 18); break;
-            case 'cloud': drawGrumpyCloud(ctx, 21); break;
+            case 'rose': drawRose(ctx, 19); break;
+            case 'tulip': drawTulip(ctx, 19); break;
+            case 'daisy': drawDaisy(ctx, 19); break;
+            case 'sunflower': drawSunflower(ctx, 20); break;
+            case 'lavender': drawLavender(ctx, 20); break;
+            case 'sakura': drawSakura(ctx, 20); break;
+            case 'hibiscus': drawHibiscus(ctx, 19); break;
+            case 'lily': drawLily(ctx, 20); break;
+            case 'letter': drawLoveLetter(ctx, 19); break;
           }
           ctx.restore();
         });
@@ -1767,7 +2004,7 @@
           ctx.textAlign = 'center';
           ctx.textBaseline = 'middle';
           ctx.lineWidth = 4;
-          ctx.strokeStyle = darkMode ? 'rgba(30, 10, 22, 0.85)' : 'rgba(255, 255, 255, 0.92)';
+          ctx.strokeStyle = darkMode ? 'rgba(30, 10, 22, 0.85)' : 'rgba(255, 255, 255, 0.94)';
           ctx.strokeText(ft.text, ft.x, ft.y);
           ctx.fillStyle = ft.color;
           ctx.fillText(ft.text, ft.x, ft.y);
@@ -1819,7 +2056,7 @@
           loveBombTimer = Math.max(0, loveBombTimer - dt);
         }
 
-        const keySpeed = Math.max(540, width * 0.85);
+        const keySpeed = Math.max(560, width * 0.88);
         if (keys.left && !keys.right) {
           pointerActive = false;
           player.targetX -= keySpeed * dt;
@@ -1836,11 +2073,9 @@
         player.tilt = Math.max(-0.22, Math.min(0.22, player.vx * 0.00028));
         player.squash += (1 - player.squash) * Math.min(1, 14 * dt);
 
-        spawnTimer -= dt;
-        if (spawnTimer <= 0) {
-          spawnItem();
-          const baseInterval = Math.max(0.32, 0.86 - elapsed * 0.0085);
-          spawnTimer = loveBombTimer > 0 ? baseInterval * 0.44 : baseInterval * (0.8 + Math.random() * 0.4);
+        // Single-file vertical cadence: only spawn when the previous item is far enough below
+        if (canSpawnNext()) {
+          spawnOneItem();
         }
 
         const catchTop = player.y - 26;
@@ -1849,20 +2084,28 @@
         for (let i = items.length - 1; i >= 0; i--) {
           const item = items[i];
           item.y += item.vy * dt;
-          item.x += Math.sin(elapsed * 2.2 + item.swayPhase) * item.swayAmp * dt + item.vx * dt;
+          item.x += Math.sin(elapsed * 2.0 + item.swayPhase) * item.swayAmp * dt;
+          item.x = Math.max(28, Math.min(width - 28, item.x));
           item.rot += item.vrot * dt;
 
           const dx = Math.abs(item.x - player.x);
-          const caught = item.y + item.radius * 0.55 >= catchTop &&
-                         item.y - item.radius * 0.55 <= catchBottom &&
-                         dx <= player.halfW + item.radius * 0.52;
+          const caught = item.y + item.radius * 0.58 >= catchTop &&
+                         item.y - item.radius * 0.58 <= catchBottom &&
+                         dx <= player.halfW + item.radius * 0.58;
 
           if (caught) {
             handleCatch(item);
             items.splice(i, 1);
             continue;
           }
-          if (item.y > height + 50) items.splice(i, 1);
+
+          if (item.y > height + 38) {
+            // Count missed flowers and letters!
+            if (item.type === 'letter' || FLOWER_TYPES.includes(item.type)) {
+              handleMiss(item);
+            }
+            items.splice(i, 1);
+          }
         }
 
         for (let i = particles.length - 1; i >= 0; i--) {
@@ -1894,52 +2137,53 @@
         updateHUD();
       }
 
+      function handleMiss(item) {
+        if (loveBombTimer > 0) return; // Forgiving during Love Bomb fever!
+        combo = 0;
+        misses += 1;
+        playMissSound();
+        if (!prefersReducedMotion) screenShake = 6;
+        spawnFloatingText(item.x, height - 36, `Missed! (${misses}/${MAX_MISSES})`, '#be123c', 15);
+        if (misses >= MAX_MISSES) {
+          endGame();
+        }
+      }
+
       function handleCatch(item) {
         player.squash = 0.82;
-
-        if (item.type === 'cloud') {
-          if (loveBombTimer > 0) {
-            score += 30;
-            playChime(combo, true);
-            spawnBurst(item.x, item.y, ['#ffd166', '#ff8fab', '#c084fc'], 14, 0.8);
-            spawnFloatingText(item.x, item.y - 12, 'Love wins! +30', '#f59e0b', 16);
-            return;
-          }
-          combo = 0;
-          lives -= 1;
-          if (!prefersReducedMotion) screenShake = 9;
-          playBonkSound();
-          spawnBurst(item.x, item.y, ['#94a3b8', '#64748b', '#cbd5e1'], 12, 0.1);
-          spawnFloatingText(item.x, item.y - 14, 'Oops! Raincloud', '#64748b', 16);
-          if (lives <= 0) endGame();
-          return;
-        }
-
         combo += 1;
         const mult = getComboMultiplier();
-        let pts = 10;
-        let loveGain = 8;
+        let pts = 15;
+        let loveGain = 11;
         let colors = ['#ff6b9d', '#ffb3c6', '#ffe5ec'];
         let isSpecial = false;
 
-        if (item.type === 'heart_ruby') {
-          pts = 20; loveGain = 13; colors = ['#e11d64', '#ff4d8d', '#ffccd5'];
-        } else if (item.type === 'rose') {
+        if (item.type === 'rose') {
           pts = 15; loveGain = 11; colors = ['#f43f7d', '#ff8fab', '#52b788'];
         } else if (item.type === 'tulip') {
           pts = 15; loveGain = 10; colors = ['#ff70a6', '#ff99c8', '#74c69d'];
         } else if (item.type === 'daisy') {
           pts = 15; loveGain = 10; colors = ['#ffffff', '#ffd166', '#ffb3c6'];
+        } else if (item.type === 'sunflower') {
+          pts = 20; loveGain = 12; colors = ['#ffd166', '#f59e0b', '#6c3c1b'];
+        } else if (item.type === 'lavender') {
+          pts = 20; loveGain = 12; colors = ['#a78bfa', '#c4b5fd', '#7c3aed'];
+        } else if (item.type === 'sakura') {
+          pts = 20; loveGain = 12; colors = ['#ffc2d1', '#ff8fab', '#fff0f5'];
+        } else if (item.type === 'hibiscus') {
+          pts = 20; loveGain = 12; colors = ['#f43f5e', '#fb7185', '#fde047'];
+        } else if (item.type === 'lily') {
+          pts = 20; loveGain = 12; colors = ['#fff5f8', '#ff9ebb', '#ffd166'];
         } else if (item.type === 'letter') {
           pts = 40; loveGain = 22; colors = ['#ffd166', '#ff4d8d', '#fff8e7'];
           isSpecial = true;
-          unlockNextNote();
+          unlockRandomLetters(1, true);
         } else if (item.type === 'rainbow') {
           pts = 50; loveGain = 26; colors = ['#ff4d8d', '#ffd166', '#60a5fa', '#c084fc'];
           isSpecial = true;
-          if (lives < MAX_LIVES) {
-            lives += 1;
-            spawnFloatingText(item.x, item.y - 34, '+1 Heart Life!', '#e11d64', 15);
+          if (misses > 0) {
+            misses -= 1;
+            spawnFloatingText(item.x, item.y - 34, '-1 Miss Healed!', '#16a34a', 15);
           }
         }
 
@@ -1953,10 +2197,10 @@
         if (loveBombTimer <= 0) loveMeter += loveGain;
 
         playChime(combo - 1, isSpecial);
-        spawnBurst(item.x, item.y, colors, isSpecial ? 20 : 12, isSpecial ? 0.8 : 0.55);
+        spawnBurst(item.x, item.y, colors, isSpecial ? 22 : 12, isSpecial ? 0.8 : 0.45);
 
-        if (combo % 5 === 0 || isSpecial) {
-          spawnFloatingText(item.x, item.y - 16, pickCompliment(), isSpecial ? '#d97706' : '#e11d64', 17);
+        if (isSpecial || combo % 3 === 0) {
+          spawnFloatingText(item.x, item.y - 16, pickFloatingCompliment(), isSpecial ? '#d97706' : '#e11d64', 16);
         } else {
           spawnFloatingText(item.x, item.y - 12, `+${totalPts}`, '#e11d64', 15);
         }
@@ -1967,13 +2211,12 @@
       // Game lifecycle
       function resetGame() {
         score = 0;
-        lives = 3;
+        misses = 0;
         combo = 0;
         loveMeter = 0;
         loveBombTimer = 0;
         loveBombsTriggered = 0;
         elapsed = 0;
-        spawnTimer = 0.4;
         screenShake = 0;
         bombFlash = 0;
         items = [];
@@ -1989,7 +2232,6 @@
 
       function startGame() {
         ensureAudio();
-        saveName(sweetheartNameInput.value);
         resetGame();
         running = true;
         paused = false;
@@ -1999,7 +2241,7 @@
         pauseBtn.classList.remove('hidden');
         pauseIcon.classList.remove('hidden');
         playIcon.classList.add('hidden');
-        showToast(sweetheartName ? `Let's shower ${sweetheartName} in love!` : 'Catch hearts & fill the Love Meter!');
+        showToast('For Merina ❤️ Catch every flower & love letter!');
       }
 
       function togglePause(forceState) {
@@ -2024,10 +2266,9 @@
         finalScoreEl.textContent = score.toLocaleString();
         finalBestEl.textContent = bestScore.toLocaleString();
         finalBombsEl.textContent = String(loveBombsTriggered);
-        gameOverTitle.textContent = sweetheartName ? `So Much Love, ${sweetheartName}!` : 'So Much Love!';
         gameOverMessage.textContent = score >= 500
-          ? "Wow, you caught an entire bouquet of love! You truly have my whole heart."
-          : "No matter what the score says, you already won my whole heart.";
+          ? "Wow Merina, you caught a whole garden of love! Proud of you baby."
+          : "You missed 10 flowers/letters — but you still already won my whole heart.";
         gameOverOverlay.classList.remove('hidden');
         updateHUD();
       }
@@ -2050,7 +2291,6 @@
       });
 
       window.addEventListener('keydown', e => {
-        if (e.target === sweetheartNameInput) return;
         if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = true;
         if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = true;
         if ((e.key === 'p' || e.key === 'P' || e.key === 'Escape') && running) {
@@ -2064,11 +2304,6 @@
       });
 
       startBtn.addEventListener('click', startGame);
-      sweetheartNameInput.addEventListener('keydown', e => {
-        if (e.key === 'Enter') startGame();
-      });
-      sweetheartNameInput.addEventListener('input', e => saveName(e.target.value));
-
       pauseBtn.addEventListener('click', () => togglePause());
       resumeBtn.addEventListener('click', () => togglePause(false));
       restartFromPauseBtn.addEventListener('click', startGame);
@@ -2082,6 +2317,7 @@
 
       function openNotes() {
         if (running && !paused) togglePause(true);
+        renderCatTabs();
         renderNotesModal();
         notesModal.classList.remove('hidden');
       }
@@ -2093,6 +2329,10 @@
       viewNotesEndBtn.addEventListener('click', openNotes);
       closeNotesBtn.addEventListener('click', closeNotes);
       closeNotesFooterBtn.addEventListener('click', closeNotes);
+      revealToggleBtn.addEventListener('click', () => {
+        peekAll = !peekAll;
+        renderNotesModal();
+      });
       notesModal.addEventListener('click', e => {
         if (e.target === notesModal) closeNotes();
       });
@@ -2109,8 +2349,6 @@
         requestAnimationFrame(loop);
       }
 
-      sweetheartNameInput.value = sweetheartName;
-      updateDedicationText();
       applyTheme();
       resize();
       updateHUD();
