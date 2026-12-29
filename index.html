@@ -1,0 +1,2121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Shower of Love — Heart Catcher</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23ff4d8d'%3E%3Cpath d='M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg-base: #fff0f5;
+      --ink: #4a1c2e;
+      --ink-muted: rgba(74, 28, 46, 0.72);
+      --accent: #e11d64;
+      --accent-soft: #ff4d8d;
+      --gold: #f59e0b;
+      --card-bg: rgba(255, 255, 255, 0.86);
+      --card-border: rgba(255, 117, 143, 0.34);
+      --input-bg: rgba(255, 240, 245, 0.95);
+      --pill-bg: rgba(225, 29, 100, 0.06);
+      --shadow: 0 18px 46px -14px rgba(180, 42, 92, 0.28);
+    }
+
+    body.dark-theme {
+      --bg-base: #1f1020;
+      --ink: #ffe6ef;
+      --ink-muted: rgba(255, 230, 239, 0.76);
+      --accent: #ff5d96;
+      --accent-soft: #ff4d8d;
+      --card-bg: rgba(42, 18, 34, 0.86);
+      --card-border: rgba(255, 143, 171, 0.30);
+      --input-bg: rgba(255, 255, 255, 0.08);
+      --pill-bg: rgba(255, 143, 171, 0.12);
+      --shadow: 0 22px 54px -14px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg-base);
+      color: var(--ink);
+      font-family: ui-rounded, 'SF Pro Rounded', 'Nunito', 'Quicksand', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    #gameCanvas {
+      position: fixed;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      cursor: grab;
+      z-index: 1;
+    }
+    #gameCanvas:active { cursor: grabbing; }
+
+    .hidden { display: none !important; }
+
+    .glass-panel {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--ink);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 8px 24px -10px rgba(140, 30, 70, 0.22);
+    }
+
+    /* HUD */
+    #hud {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .hud-row {
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .hud-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    .score-card {
+      pointer-events: auto;
+      border-radius: 16px;
+      padding: 8px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .stat-col {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.05;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .score-num {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .best-col {
+      padding-left: 10px;
+      border-left: 1px solid var(--card-border);
+    }
+
+    .best-num {
+      font-size: 14px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      opacity: 0.9;
+    }
+
+    .combo-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+      color: #fff;
+      background: linear-gradient(90deg, #ff4d8d, #f59e0b);
+      box-shadow: 0 3px 10px rgba(255, 77, 141, 0.4);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lives-pill {
+      border-radius: 16px;
+      padding: 8px 11px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 36px;
+    }
+
+    .icon-btn {
+      border-radius: 16px;
+      padding: 8px 11px;
+      min-height: 36px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 140ms ease, filter 140ms ease;
+    }
+    .icon-btn:hover { transform: scale(1.05); }
+    .icon-btn:active { transform: scale(0.95); }
+    .icon-btn:focus-visible,
+    .btn-love:focus-visible,
+    .btn-secondary:focus-visible {
+      outline: 2px solid var(--accent-soft);
+      outline-offset: 2px;
+    }
+
+    .svg-icon {
+      width: 16px;
+      height: 16px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .meter-wrap {
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto;
+      padding: 0 4px;
+    }
+
+    .meter-shell {
+      border-radius: 999px;
+      padding: 4px;
+    }
+
+    .meter-track {
+      position: relative;
+      height: 13px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(120, 40, 70, 0.14);
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ff5d8f, #ff8fab, #ffd166, #ff4d8d);
+      background-size: 240% 240%;
+      animation: loveShimmer 2.8s ease infinite;
+      transition: width 150ms ease;
+    }
+
+    .meter-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 0 1px 3px rgba(90, 15, 45, 0.65);
+    }
+
+    /* Toast */
+    #toastBanner {
+      position: fixed;
+      left: 50%;
+      top: 96px;
+      z-index: 30;
+      transform: translate(-50%, -18px);
+      max-width: 90vw;
+      width: max-content;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .toast-inner {
+      border-radius: 16px;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid rgba(255, 117, 143, 0.55);
+      color: #5c1630;
+      box-shadow: 0 12px 30px -10px rgba(225, 29, 100, 0.35);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .toast-active {
+      animation: toastSlide 3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Overlays */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(40, 12, 26, 0.18);
+    }
+    .overlay-modal { z-index: 50; background: rgba(24, 8, 18, 0.42); }
+    .overlay-start { background: transparent; }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      border-radius: 26px;
+      padding: 26px 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      animation: popIn 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .modal-card-sm { max-width: 340px; }
+    .modal-card-notes {
+      max-width: 440px;
+      max-height: 82vh;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      padding: 22px;
+    }
+
+    .hero-badge {
+      width: 66px;
+      height: 66px;
+      margin: 0 auto 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff4d8d, #ffb3c6);
+      box-shadow: 0 12px 28px -8px rgba(255, 77, 141, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+
+    .hero-heart {
+      width: 36px;
+      height: 36px;
+      color: #fff;
+      animation: pulseHeart 1.3s ease-in-out infinite;
+    }
+
+    .eyebrow {
+      margin: 0 0 4px;
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 32px;
+      line-height: 1.1;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      margin: 0 0 6px;
+      font-size: 24px;
+      line-height: 1.15;
+      font-weight: 900;
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    .name-field {
+      margin-bottom: 18px;
+    }
+
+    .name-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .note-input {
+      width: 100%;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      text-align: center;
+      background: var(--input-bg);
+      border: 1px solid var(--card-border);
+      color: var(--ink);
+      user-select: text;
+      -webkit-user-select: text;
+      outline: none;
+    }
+    .note-input:focus {
+      border-color: var(--accent-soft);
+      box-shadow: 0 0 0 3px rgba(255, 77, 141, 0.2);
+    }
+
+    .legend-grid, .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .legend-item, .stat-tile {
+      border-radius: 14px;
+      padding: 10px 6px;
+      background: var(--pill-bg);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .legend-emoji {
+      font-size: 16px;
+      margin-bottom: 3px;
+    }
+
+    .stat-tile-value {
+      font-size: 20px;
+      font-weight: 900;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-love {
+      width: 100%;
+      border: none;
+      border-radius: 16px;
+      padding: 14px 20px;
+      font-size: 16px;
+      font-weight: 900;
+      font-family: inherit;
+      color: #fff;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      background: linear-gradient(135deg, #ff4d8d 0%, #ff758f 55%, #ff9ebb 100%);
+      box-shadow: 0 8px 22px -6px rgba(255, 77, 141, 0.58), inset 0 1px 0 rgba(255,255,255,0.45);
+      transition: transform 140ms ease, box-shadow 140ms ease, filter 140ms ease;
+    }
+    .btn-love:hover {
+      transform: translateY(-2px) scale(1.015);
+      box-shadow: 0 12px 26px -6px rgba(255, 77, 141, 0.68), inset 0 1px 0 rgba(255,255,255,0.55);
+      filter: brightness(1.04);
+    }
+    .btn-love:active { transform: translateY(1px) scale(0.985); }
+
+    .btn-secondary {
+      width: 100%;
+      border-radius: 16px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 800;
+      font-family: inherit;
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--card-border);
+      cursor: pointer;
+      transition: background 140ms ease;
+    }
+    .btn-secondary:hover { background: var(--pill-bg); }
+
+    .hint-text {
+      margin: 12px 0 0;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* Notes Modal */
+    .notes-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .notes-close {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--card-border);
+      background: transparent;
+      color: var(--ink);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .notes-close:hover { background: var(--pill-bg); }
+
+    .notes-list {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 4px;
+    }
+
+    .note-card {
+      border-radius: 16px;
+      padding: 12px 14px;
+      border: 1px solid var(--card-border);
+      background: var(--pill-bg);
+    }
+    .note-card.locked {
+      opacity: 0.68;
+      background: rgba(120, 60, 85, 0.06);
+    }
+    .note-card-title {
+      font-size: 11px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .note-card p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.48;
+    }
+
+    .notes-footer {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+    .notes-footer-btn {
+      border: none;
+      background: transparent;
+      color: var(--accent);
+      font-weight: 900;
+      font-size: 12px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-7px) rotate(1deg); }
+    }
+    @keyframes pulseHeart {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+    @keyframes loveShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.88) translateY(10px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    @keyframes toastSlide {
+      0% { transform: translate(-50%, -16px) scale(0.92); opacity: 0; }
+      14% { transform: translate(-50%, 0) scale(1.03); opacity: 1; }
+      24% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+      82% { transform: translate(-50%, 0) scale(1); opacity: 1; }
+      100% { transform: translate(-50%, -12px) scale(0.96); opacity: 0; }
+    }
+
+    @media (max-width: 520px) {
+      .best-col { display: none; }
+      h1 { font-size: 27px; }
+      .score-num { font-size: 19px; }
+      .modal-card { padding: 22px 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-badge,
+      .hero-heart,
+      .meter-fill {
+        animation: none !important;
+      }
+      .modal-card { animation-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="gameCanvas" aria-label="Shower of Love heart catching game"></canvas>
+
+  <!-- Floating HUD -->
+  <header id="hud">
+    <div class="hud-row">
+      <div class="glass-panel score-card">
+        <div class="stat-col">
+          <span class="stat-label">Score</span>
+          <span id="scoreValue" class="score-num">0</span>
+        </div>
+        <div id="comboBadge" class="combo-badge hidden">x2</div>
+        <div class="stat-col best-col">
+          <span class="stat-label">Best</span>
+          <span id="bestValue" class="best-num">0</span>
+        </div>
+      </div>
+
+      <div class="hud-right">
+        <div id="livesContainer" class="glass-panel lives-pill" aria-label="Lives remaining"></div>
+
+        <button id="notesBtn" type="button" class="glass-panel icon-btn" aria-label="Open unlocked love notes">
+          <svg class="svg-icon" style="color: var(--accent)" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4.2-8 5-8-5V6l8 5 8-5v2.2z"/>
+          </svg>
+          <span id="notesCount">0/8</span>
+        </button>
+
+        <button id="muteBtn" type="button" class="glass-panel icon-btn" aria-label="Toggle sound">
+          <svg id="soundOnIcon" class="svg-icon" style="color: var(--accent)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+          <svg id="soundOffIcon" class="svg-icon hidden" style="opacity: 0.65" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <line x1="23" y1="9" x2="17" y2="15"/>
+            <line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+        </button>
+
+        <button id="pauseBtn" type="button" class="glass-panel icon-btn hidden" aria-label="Pause game">
+          <svg id="pauseIcon" class="svg-icon" style="color: var(--accent)" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <rect x="6" y="4" width="4" height="16" rx="1.2"/>
+            <rect x="14" y="4" width="4" height="16" rx="1.2"/>
+          </svg>
+          <svg id="playIcon" class="svg-icon hidden" style="color: var(--accent)" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="meter-wrap">
+      <div class="glass-panel meter-shell">
+        <div class="meter-track">
+          <div id="loveBar" class="meter-fill"></div>
+          <span id="loveLabel" class="meter-label">Love Meter</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Banner -->
+  <div id="toastBanner">
+    <div class="toast-inner">
+      <span aria-hidden="true">&#128140;</span>
+      <span id="toastText"></span>
+    </div>
+  </div>
+
+  <!-- Start Screen Overlay -->
+  <div id="startOverlay" class="overlay overlay-start">
+    <div class="glass-panel modal-card">
+      <div class="hero-badge">
+        <svg class="hero-heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+        </svg>
+      </div>
+
+      <p id="dedicationSubtitle" class="eyebrow">Made with love, for you</p>
+      <h1>Shower of Love</h1>
+      <p class="subtitle">
+        Catch falling hearts, roses &amp; golden love letters.<br/>
+        Fill the <strong>Love Meter</strong> to set off a <strong>LOVE BOMB!</strong>
+      </p>
+
+      <div class="name-field">
+        <label for="sweetheartName">Who is this gift for? (optional)</label>
+        <input id="sweetheartName" type="text" maxlength="22" placeholder="e.g. My Love, Emma, Sunshine..." class="note-input" />
+      </div>
+
+      <div class="legend-grid">
+        <div class="legend-item">
+          <div class="legend-emoji">&#127801; &#128150;</div>
+          <div>Catch Love</div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-emoji">&#128140;</div>
+          <div>Secret Notes</div>
+        </div>
+        <div class="legend-item">
+          <div class="legend-emoji">&#9928;&#65039;</div>
+          <div>Dodge Clouds</div>
+        </div>
+      </div>
+
+      <button id="startBtn" type="button" class="btn-love">Start Catching Love</button>
+      <p class="hint-text">Drag, move mouse, or use &larr; / &rarr; arrow keys</p>
+    </div>
+  </div>
+
+  <!-- Pause Overlay -->
+  <div id="pauseOverlay" class="overlay hidden">
+    <div class="glass-panel modal-card modal-card-sm">
+      <div style="font-size: 32px; margin-bottom: 6px;">&#128149;</div>
+      <h2>Paused</h2>
+      <p class="subtitle">Take a breath, you're doing amazing.</p>
+      <div class="btn-stack">
+        <button id="resumeBtn" type="button" class="btn-love">Keep Playing</button>
+        <button id="restartFromPauseBtn" type="button" class="btn-secondary">Restart</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game Over Overlay -->
+  <div id="gameOverOverlay" class="overlay hidden">
+    <div class="glass-panel modal-card modal-card-sm">
+      <div style="font-size: 38px; margin-bottom: 6px;">&#128157;</div>
+      <h2 id="gameOverTitle">So Much Love!</h2>
+      <p id="gameOverMessage" class="subtitle">
+        No matter what the score says, you already won my whole heart.
+      </p>
+
+      <div class="stats-grid">
+        <div class="stat-tile">
+          <div class="stat-label">Score</div>
+          <div id="finalScore" class="stat-tile-value" style="color: var(--accent);">0</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Best</div>
+          <div id="finalBest" class="stat-tile-value">0</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Bombs</div>
+          <div id="finalBombs" class="stat-tile-value" style="color: var(--gold);">0</div>
+        </div>
+      </div>
+
+      <div class="btn-stack">
+        <button id="playAgainBtn" type="button" class="btn-love">Play Again</button>
+        <button id="viewNotesEndBtn" type="button" class="btn-secondary">
+          Read Love Notes (<span id="endNotesCount">0/8</span>)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Love Notes Modal -->
+  <div id="notesModal" class="overlay overlay-modal hidden">
+    <div class="glass-panel modal-card modal-card-notes">
+      <div class="notes-header">
+        <div>
+          <h2>&#128140; Love Notes</h2>
+          <p class="subtitle" style="margin-bottom: 0; font-size: 12px;">
+            Unlock all 8 by catching letters &amp; triggering Love Bombs!
+          </p>
+        </div>
+        <button id="closeNotesBtn" type="button" class="notes-close" aria-label="Close love notes">&times;</button>
+      </div>
+
+      <div id="notesList" class="notes-list"></div>
+
+      <div class="notes-footer">
+        <span id="notesProgressLabel">0 of 8 unlocked</span>
+        <button id="closeNotesFooterBtn" type="button" class="notes-footer-btn">Back to Game</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      // Safe storage helper (prevents SecurityError in sandboxed iframes)
+      const memStore = Object.create(null);
+      function safeGet(key) {
+        try {
+          return window.localStorage.getItem(key);
+        } catch {
+          return Object.prototype.hasOwnProperty.call(memStore, key) ? memStore[key] : null;
+        }
+      }
+      function safeSet(key, val) {
+        memStore[key] = String(val);
+        try {
+          window.localStorage.setItem(key, String(val));
+        } catch {
+          // Ignore storage errors in sandboxed contexts
+        }
+      }
+
+      // Safe rounded rectangle helper for older WebViews
+      function safeRoundRect(c, x, y, w, h, r) {
+        const radius = Math.min(r, w / 2, h / 2);
+        c.beginPath();
+        if (typeof c.roundRect === 'function') {
+          c.roundRect(x, y, w, h, radius);
+          return;
+        }
+        c.moveTo(x + radius, y);
+        c.arcTo(x + w, y, x + w, y + h, radius);
+        c.arcTo(x + w, y + h, x, y + h, radius);
+        c.arcTo(x, y + h, x, y, radius);
+        c.arcTo(x, y, x + w, y, radius);
+        c.closePath();
+      }
+
+      // Data
+      const COMPLIMENTS = [
+        "You're my favorite person!",
+        "So lucky to love you!",
+        "My heart skips for you!",
+        "Prettier than every rose!",
+        "Forever my safe place",
+        "You light up every room!",
+        "My favorite notification!",
+        "100/10, no notes!",
+        "Still blushing around you!",
+        "Cutest smile in the world!",
+        "Ordinary days feel magic with you!",
+        "Better than every love song!",
+        "My heart is all yours!",
+        "Infinite hugs owed!",
+        "Sweetest soul ever!",
+        "You make life sparkle!",
+        "My forever Valentine!"
+      ];
+
+      const LOVE_NOTES = [
+        { title: "Note #1 — The Best Part", body: "No matter how busy or loud the day gets, thinking of you makes everything softer and brighter." },
+        { title: "Note #2 — Little Things", body: "I love the way you laugh, the way your eyes light up when you're excited, and how effortlessly you make me smile." },
+        { title: "Note #3 — My Favorite Place", body: "Home isn't a place on a map—it's literally wherever I get to be next to you." },
+        { title: "Note #4 — Always Rooting", body: "You are stronger, kinder, and more wonderful than you even realize. I'm your biggest fan forever." },
+        { title: "Note #5 — Sweetest Memory", body: "Every ordinary moment with you somehow turns into a memory I want to replay a thousand times." },
+        { title: "Note #6 — Official Coupon", body: "Good for: one huge bear hug, one cozy cuddle session, and me listening to anything you want to talk about." },
+        { title: "Note #7 — My Promise", body: "I'll keep showing up for you with patience, laughter, and way too many hearts—just like this game." },
+        { title: "Note #8 — All My Love", body: "If I had to live this life all over again, I'd still find you sooner just so I could love you longer." }
+      ];
+
+      // DOM elements
+      const canvas = document.getElementById('gameCanvas');
+      const ctx = canvas.getContext('2d');
+
+      const scoreValueEl = document.getElementById('scoreValue');
+      const bestValueEl = document.getElementById('bestValue');
+      const comboBadgeEl = document.getElementById('comboBadge');
+      const livesContainerEl = document.getElementById('livesContainer');
+      const loveBarEl = document.getElementById('loveBar');
+      const loveLabelEl = document.getElementById('loveLabel');
+      const notesBtn = document.getElementById('notesBtn');
+      const notesCountEl = document.getElementById('notesCount');
+      const muteBtn = document.getElementById('muteBtn');
+      const soundOnIcon = document.getElementById('soundOnIcon');
+      const soundOffIcon = document.getElementById('soundOffIcon');
+      const pauseBtn = document.getElementById('pauseBtn');
+      const pauseIcon = document.getElementById('pauseIcon');
+      const playIcon = document.getElementById('playIcon');
+
+      const toastBanner = document.getElementById('toastBanner');
+      const toastText = document.getElementById('toastText');
+
+      const startOverlay = document.getElementById('startOverlay');
+      const dedicationSubtitle = document.getElementById('dedicationSubtitle');
+      const sweetheartNameInput = document.getElementById('sweetheartName');
+      const startBtn = document.getElementById('startBtn');
+
+      const pauseOverlay = document.getElementById('pauseOverlay');
+      const resumeBtn = document.getElementById('resumeBtn');
+      const restartFromPauseBtn = document.getElementById('restartFromPauseBtn');
+
+      const gameOverOverlay = document.getElementById('gameOverOverlay');
+      const gameOverTitle = document.getElementById('gameOverTitle');
+      const gameOverMessage = document.getElementById('gameOverMessage');
+      const finalScoreEl = document.getElementById('finalScore');
+      const finalBestEl = document.getElementById('finalBest');
+      const finalBombsEl = document.getElementById('finalBombs');
+      const playAgainBtn = document.getElementById('playAgainBtn');
+      const viewNotesEndBtn = document.getElementById('viewNotesEndBtn');
+      const endNotesCountEl = document.getElementById('endNotesCount');
+
+      const notesModal = document.getElementById('notesModal');
+      const notesListEl = document.getElementById('notesList');
+      const notesProgressLabel = document.getElementById('notesProgressLabel');
+      const closeNotesBtn = document.getElementById('closeNotesBtn');
+      const closeNotesFooterBtn = document.getElementById('closeNotesFooterBtn');
+
+      // Persistent state
+      const STORAGE_KEY_BEST = 'shower_of_love_best_v1';
+      const STORAGE_KEY_NOTES = 'shower_of_love_notes_v1';
+      const STORAGE_KEY_NAME = 'shower_of_love_name_v1';
+
+      let bestScore = Number(safeGet(STORAGE_KEY_BEST)) || 0;
+      let unlockedNotes = new Set();
+      try {
+        const parsed = JSON.parse(safeGet(STORAGE_KEY_NOTES) || '[]');
+        if (Array.isArray(parsed)) unlockedNotes = new Set(parsed);
+      } catch {
+        unlockedNotes = new Set();
+      }
+      let sweetheartName = (safeGet(STORAGE_KEY_NAME) || '').trim();
+      let muted = false;
+
+      const prefersReducedMotion = Boolean(
+        window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      );
+
+      // Theme sync
+      function detectDarkMode() {
+        const html = document.documentElement;
+        if (html.classList.contains('dark')) return true;
+        if (html.classList.contains('light')) return false;
+        return false;
+      }
+      let darkMode = detectDarkMode();
+      function applyTheme() {
+        darkMode = detectDarkMode();
+        document.body.classList.toggle('dark-theme', darkMode);
+      }
+      window.addEventListener('themechange', () => {
+        applyTheme();
+        render();
+      });
+
+      // Web Audio chimes
+      let audioCtx = null;
+      function ensureAudio() {
+        if (muted) return null;
+        try {
+          if (!audioCtx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return null;
+            audioCtx = new AC();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+          return audioCtx;
+        } catch {
+          return null;
+        }
+      }
+
+      const PENTATONIC = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51];
+
+      function playChime(comboLevel = 0, isSpecial = false) {
+        const ac = ensureAudio();
+        if (!ac) return;
+        const now = ac.currentTime;
+        const baseFreq = PENTATONIC[Math.min(Math.max(0, comboLevel), PENTATONIC.length - 1)];
+        const notes = isSpecial ? [baseFreq, baseFreq * 1.25, baseFreq * 1.5] : [baseFreq];
+        notes.forEach((freq, idx) => {
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = isSpecial ? 'triangle' : 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.055);
+          gain.gain.setValueAtTime(0.0001, now + idx * 0.055);
+          gain.gain.exponentialRampToValueAtTime(isSpecial ? 0.11 : 0.09, now + idx * 0.055 + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.055 + (isSpecial ? 0.45 : 0.28));
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(now + idx * 0.055);
+          osc.stop(now + idx * 0.055 + 0.5);
+        });
+      }
+
+      function playLoveBombSound() {
+        const ac = ensureAudio();
+        if (!ac) return;
+        const now = ac.currentTime;
+        [523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98].forEach((freq, i) => {
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          osc.type = i % 2 === 0 ? 'triangle' : 'sine';
+          const t = now + i * 0.06;
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.0001, t);
+          gain.gain.exponentialRampToValueAtTime(0.11, t + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.85);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(t);
+          osc.stop(t + 0.9);
+        });
+      }
+
+      function playBonkSound() {
+        const ac = ensureAudio();
+        if (!ac) return;
+        const now = ac.currentTime;
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(220, now);
+        osc.frequency.exponentialRampToValueAtTime(110, now + 0.22);
+        gain.gain.setValueAtTime(0.13, now);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.25);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start(now);
+        osc.stop(now + 0.26);
+      }
+
+      // Canvas sizing & backdrop
+      let width = 800;
+      let height = 600;
+      let dpr = 1;
+
+      const bgClouds = [];
+      const bgBokeh = [];
+      const bgPetals = [];
+
+      function initBackdrop() {
+        bgClouds.length = 0;
+        bgBokeh.length = 0;
+        bgPetals.length = 0;
+        for (let i = 0; i < 6; i++) {
+          bgClouds.push({
+            x: Math.random() * width,
+            y: 45 + Math.random() * (height * 0.42),
+            scale: 0.7 + Math.random() * 0.9,
+            speed: 8 + Math.random() * 14,
+            alpha: 0.24 + Math.random() * 0.26
+          });
+        }
+        for (let i = 0; i < 18; i++) {
+          bgBokeh.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: 12 + Math.random() * 38,
+            vy: -4 - Math.random() * 10,
+            phase: Math.random() * Math.PI * 2,
+            alpha: 0.06 + Math.random() * 0.1
+          });
+        }
+        for (let i = 0; i < 14; i++) {
+          bgPetals.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vy: 18 + Math.random() * 24,
+            vx: (Math.random() - 0.5) * 14,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 1.4,
+            size: 4 + Math.random() * 5,
+            color: ['#ffb3c6', '#ffc2d1', '#ffd6e0', '#ffe5ec'][i % 4]
+          });
+        }
+      }
+
+      const MAX_LIVES = 5;
+      const player = {
+        x: 400,
+        y: 500,
+        targetX: 400,
+        vx: 0,
+        halfW: 48,
+        height: 44,
+        tilt: 0,
+        squash: 1
+      };
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = Math.max(240, window.innerWidth || document.documentElement.clientWidth || 800);
+        height = Math.max(300, window.innerHeight || document.documentElement.clientHeight || 600);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        player.y = height - Math.max(76, height * 0.11);
+        player.x = Math.min(Math.max(player.x, player.halfW), width - player.halfW);
+        player.targetX = Math.min(Math.max(player.targetX, player.halfW), width - player.halfW);
+        if (bgClouds.length === 0) initBackdrop();
+      }
+
+      // Game state
+      let running = false;
+      let paused = false;
+      let score = 0;
+      let lives = 3;
+      let combo = 0;
+      let loveMeter = 0;
+      let loveBombTimer = 0;
+      let loveBombsTriggered = 0;
+      let elapsed = 0;
+      let spawnTimer = 0.5;
+      let screenShake = 0;
+      let bombFlash = 0;
+      let lastComplimentIdx = -1;
+      let toastTimerId = null;
+
+      let items = [];
+      let particles = [];
+      let floatingTexts = [];
+      let rings = [];
+
+      const keys = { left: false, right: false };
+      let pointerActive = false;
+
+      // UI Helpers
+      function updateDedicationText() {
+        if (sweetheartName) {
+          dedicationSubtitle.textContent = `Made with love, for ${sweetheartName}`;
+          document.title = `Shower of Love — For ${sweetheartName}`;
+        } else {
+          dedicationSubtitle.textContent = 'Made with love, for you';
+          document.title = 'Shower of Love — Heart Catcher';
+        }
+      }
+
+      function saveName(val) {
+        sweetheartName = val.trim();
+        safeSet(STORAGE_KEY_NAME, sweetheartName);
+        updateDedicationText();
+      }
+
+      function renderLives() {
+        livesContainerEl.innerHTML = '';
+        const visibleSlots = Math.max(3, lives);
+        for (let i = 0; i < Math.min(MAX_LIVES, visibleSlots); i++) {
+          const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          svg.setAttribute('viewBox', '0 0 24 24');
+          svg.setAttribute('class', 'svg-icon');
+          svg.setAttribute('fill', i < lives ? '#ff3b7a' : 'rgba(180,120,145,0.28)');
+          const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          path.setAttribute('d', 'M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z');
+          svg.appendChild(path);
+          livesContainerEl.appendChild(svg);
+        }
+      }
+
+      function getComboMultiplier() {
+        if (combo >= 15) return 5;
+        if (combo >= 9) return 3;
+        if (combo >= 4) return 2;
+        return 1;
+      }
+
+      function updateHUD() {
+        scoreValueEl.textContent = score.toLocaleString();
+        bestValueEl.textContent = bestScore.toLocaleString();
+
+        const mult = getComboMultiplier();
+        if (mult > 1) {
+          comboBadgeEl.classList.remove('hidden');
+          comboBadgeEl.textContent = `x${mult}`;
+        } else {
+          comboBadgeEl.classList.add('hidden');
+        }
+
+        if (loveBombTimer > 0) {
+          const pct = Math.max(0, Math.min(100, (loveBombTimer / 6.0) * 100));
+          loveBarEl.style.width = `${pct}%`;
+          loveLabelEl.textContent = 'LOVE BOMB ACTIVE!';
+        } else {
+          loveBarEl.style.width = `${Math.min(100, loveMeter)}%`;
+          loveLabelEl.textContent = loveMeter >= 80 ? 'Almost Ready!' : 'Love Meter';
+        }
+
+        const countLabel = `${unlockedNotes.size}/${LOVE_NOTES.length}`;
+        notesCountEl.textContent = countLabel;
+        endNotesCountEl.textContent = countLabel;
+        renderLives();
+      }
+
+      function showToast(message) {
+        toastText.textContent = message;
+        toastBanner.classList.remove('toast-active');
+        void toastBanner.offsetWidth;
+        toastBanner.classList.add('toast-active');
+        if (toastTimerId) clearTimeout(toastTimerId);
+        toastTimerId = setTimeout(() => {
+          toastBanner.classList.remove('toast-active');
+        }, 3100);
+      }
+
+      function unlockNextNote(prefix = '') {
+        const nextIdx = LOVE_NOTES.findIndex((_, i) => !unlockedNotes.has(i));
+        if (nextIdx === -1) {
+          const randNote = LOVE_NOTES[Math.floor(Math.random() * LOVE_NOTES.length)];
+          showToast(prefix ? `${prefix}${randNote.title}` : randNote.title);
+          return;
+        }
+        unlockedNotes.add(nextIdx);
+        safeSet(STORAGE_KEY_NOTES, JSON.stringify([...unlockedNotes]));
+        const note = LOVE_NOTES[nextIdx];
+        const tag = sweetheartName ? `For ${sweetheartName} — ` : '';
+        showToast(`${prefix || tag}Unlocked ${note.title}!`);
+        updateHUD();
+      }
+
+      function pickCompliment() {
+        let idx = Math.floor(Math.random() * COMPLIMENTS.length);
+        if (idx === lastComplimentIdx) idx = (idx + 1) % COMPLIMENTS.length;
+        lastComplimentIdx = idx;
+        return COMPLIMENTS[idx];
+      }
+
+      function renderNotesModal() {
+        notesListEl.innerHTML = '';
+        LOVE_NOTES.forEach((note, idx) => {
+          const isUnlocked = unlockedNotes.has(idx);
+          const card = document.createElement('div');
+          card.className = isUnlocked ? 'note-card' : 'note-card locked';
+          if (isUnlocked) {
+            card.innerHTML = `<div class="note-card-title">${note.title}</div><p>${note.body}</p>`;
+          } else {
+            card.innerHTML = `<div class="note-card-title">&#128274; ${note.title}</div><p>Catch golden love letters or fill the Love Meter to reveal.</p>`;
+          }
+          notesListEl.appendChild(card);
+        });
+        notesProgressLabel.textContent = `${unlockedNotes.size} of ${LOVE_NOTES.length} unlocked`;
+      }
+
+      // Particles & Love Bomb
+      function spawnBurst(x, y, colors, count = 12, heartRatio = 0.55, speedMult = 1) {
+        const finalCount = prefersReducedMotion ? Math.max(3, Math.floor(count * 0.4)) : count;
+        for (let i = 0; i < finalCount; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = (65 + Math.random() * 160) * speedMult;
+          particles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 60 * speedMult,
+            size: 5 + Math.random() * 7,
+            life: 0,
+            maxLife: 0.55 + Math.random() * 0.45,
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 6,
+            color: colors[i % colors.length],
+            kind: Math.random() < heartRatio ? 'heart' : 'petal'
+          });
+        }
+      }
+
+      function spawnFloatingText(x, y, text, color = '#e11d64', size = 16) {
+        floatingTexts.push({
+          x: Math.max(76, Math.min(width - 76, x)),
+          y,
+          vy: -68,
+          text,
+          color,
+          size,
+          life: 0,
+          maxLife: 1.15
+        });
+      }
+
+      function triggerLoveBomb() {
+        loveBombTimer = 6.0;
+        loveMeter = 0;
+        loveBombsTriggered += 1;
+        bombFlash = 0.85;
+        if (!prefersReducedMotion) screenShake = 11;
+        playLoveBombSound();
+
+        items.forEach(item => {
+          if (item.type === 'cloud') {
+            item.type = 'rainbow';
+            item.radius = 22;
+            item.vy = Math.abs(item.vy) * 0.85;
+            spawnBurst(item.x, item.y, ['#ffd166', '#ff4d8d', '#a78bfa'], 10, 0.8);
+          }
+        });
+
+        rings.push({ x: player.x, y: player.y - 10, r: 20, maxR: Math.max(width, height) * 0.75, life: 0, maxLife: 0.85 });
+        spawnBurst(width / 2, height * 0.42, ['#ff4d8d', '#ff8fab', '#ffd166', '#fb7185', '#c084fc'], 42, 0.75, 1.45);
+
+        const banner = sweetheartName ? `LOVE BOMB FOR ${sweetheartName.toUpperCase()}!` : 'LOVE BOMB!';
+        spawnFloatingText(width / 2, height * 0.36, banner, '#ff2d78', Math.min(30, Math.max(18, width * 0.06)));
+
+        for (let i = 0; i < 10; i++) {
+          items.push({
+            type: i % 3 === 0 ? 'rose' : 'heart_pink',
+            x: 36 + Math.random() * Math.max(20, width - 72),
+            y: -25 - Math.random() * 240,
+            vy: 155 + Math.random() * 75,
+            vx: (Math.random() - 0.5) * 35,
+            rot: (Math.random() - 0.5) * 0.6,
+            vrot: (Math.random() - 0.5) * 1.8,
+            radius: 19,
+            swayPhase: Math.random() * Math.PI * 2,
+            swayAmp: 22
+          });
+        }
+
+        unlockNextNote('LOVE BOMB! ');
+        updateHUD();
+      }
+
+      function spawnItem() {
+        const margin = 36;
+        const x = margin + Math.random() * Math.max(20, width - margin * 2);
+        const speedScale = 1 + Math.min(elapsed * 0.012, 0.95);
+        const fever = loveBombTimer > 0;
+        const r = Math.random();
+
+        let type = 'heart_pink';
+        let radius = 19;
+        let baseVy = 128 + Math.random() * 58;
+
+        if (!fever && r < Math.min(0.24, 0.13 + elapsed * 0.0018)) {
+          type = 'cloud';
+          radius = 24;
+          baseVy = 140 + Math.random() * 68;
+        } else if (r < 0.29 && !fever) {
+          type = 'letter';
+          radius = 21;
+          baseVy = 115 + Math.random() * 35;
+        } else if (r < 0.33) {
+          type = 'rainbow';
+          radius = 21;
+          baseVy = 135 + Math.random() * 45;
+        } else if (r < 0.48) {
+          type = 'heart_ruby';
+          radius = 20;
+        } else if (r < 0.64) {
+          type = 'rose';
+          radius = 20;
+        } else if (r < 0.78) {
+          type = 'tulip';
+          radius = 19;
+        } else if (r < 0.90) {
+          type = 'daisy';
+          radius = 19;
+        }
+
+        items.push({
+          type,
+          x,
+          y: -36,
+          vy: baseVy * (fever ? 1.18 : speedScale),
+          vx: 0,
+          rot: (Math.random() - 0.5) * 0.4,
+          vrot: (Math.random() - 0.5) * (type === 'cloud' ? 0.3 : 1.5),
+          radius,
+          swayPhase: Math.random() * Math.PI * 2,
+          swayAmp: type === 'cloud' ? 14 : 26
+        });
+      }
+
+      // Vector drawings
+      function drawHeartPath(c, x, y, size) {
+        c.beginPath();
+        const top = size * 0.3;
+        c.moveTo(x, y + top);
+        c.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + top);
+        c.bezierCurveTo(x - size / 2, y + (size + top) / 2, x, y + (size + top) / 1.35, x, y + size);
+        c.bezierCurveTo(x, y + (size + top) / 1.35, x + size / 2, y + (size + top) / 2, x + size / 2, y + top);
+        c.bezierCurveTo(x + size / 2, y, x, y, x, y + top);
+        c.closePath();
+      }
+
+      function drawHeart(c, x, y, size, color, highlight = true, glow = null) {
+        c.save();
+        if (glow) {
+          c.shadowColor = glow;
+          c.shadowBlur = 14;
+        }
+        drawHeartPath(c, x, y - size * 0.5, size);
+        c.fillStyle = color;
+        c.fill();
+        c.shadowBlur = 0;
+        if (highlight) {
+          c.fillStyle = 'rgba(255,255,255,0.42)';
+          c.beginPath();
+          c.ellipse(x - size * 0.2, y - size * 0.17, size * 0.11, size * 0.07, -0.5, 0, Math.PI * 2);
+          c.fill();
+        }
+        c.restore();
+      }
+
+      function drawRose(c, size) {
+        c.fillStyle = '#40916c';
+        c.beginPath();
+        c.ellipse(-size * 0.55, size * 0.35, size * 0.38, size * 0.2, -0.6, 0, Math.PI * 2);
+        c.ellipse(size * 0.55, size * 0.35, size * 0.38, size * 0.2, 0.6, 0, Math.PI * 2);
+        c.fill();
+
+        const petalColors = ['#e11d64', '#f43f7d'];
+        for (let ring = 0; ring < 2; ring++) {
+          const count = ring === 0 ? 5 : 4;
+          const dist = ring === 0 ? size * 0.38 : size * 0.2;
+          const pr = ring === 0 ? size * 0.42 : size * 0.28;
+          c.fillStyle = petalColors[ring];
+          for (let i = 0; i < count; i++) {
+            const a = (i / count) * Math.PI * 2 + ring * 0.5;
+            c.beginPath();
+            c.arc(Math.cos(a) * dist, Math.sin(a) * dist, pr, 0, Math.PI * 2);
+            c.fill();
+          }
+        }
+        c.fillStyle = '#ffccd5';
+        c.beginPath();
+        c.arc(0, 0, size * 0.16, 0, Math.PI * 2);
+        c.fill();
+        c.strokeStyle = '#c9184a';
+        c.lineWidth = 1.6;
+        c.beginPath();
+        c.arc(0, 0, size * 0.2, 0.4, Math.PI * 1.9);
+        c.stroke();
+      }
+
+      function drawTulip(c, size) {
+        c.strokeStyle = '#40916c';
+        c.lineWidth = 3;
+        c.lineCap = 'round';
+        c.beginPath();
+        c.moveTo(0, size * 0.18);
+        c.quadraticCurveTo(size * 0.1, size * 0.65, 0, size * 0.95);
+        c.stroke();
+
+        c.fillStyle = '#52b788';
+        c.beginPath();
+        c.ellipse(-size * 0.28, size * 0.62, size * 0.32, size * 0.13, -0.75, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = '#ff70a6';
+        c.beginPath();
+        c.ellipse(-size * 0.26, -size * 0.1, size * 0.32, size * 0.52, -0.22, 0, Math.PI * 2);
+        c.ellipse(size * 0.26, -size * 0.1, size * 0.32, size * 0.52, 0.22, 0, Math.PI * 2);
+        c.fill();
+
+        c.fillStyle = '#ff99c8';
+        c.beginPath();
+        c.ellipse(0, -size * 0.14, size * 0.32, size * 0.54, 0, 0, Math.PI * 2);
+        c.fill();
+      }
+
+      function drawDaisy(c, size) {
+        c.fillStyle = '#ffffff';
+        c.strokeStyle = 'rgba(255, 180, 200, 0.55)';
+        c.lineWidth = 1;
+        for (let i = 0; i < 8; i++) {
+          const a = (i / 8) * Math.PI * 2;
+          c.save();
+          c.rotate(a);
+          c.beginPath();
+          c.ellipse(size * 0.45, 0, size * 0.34, size * 0.17, 0, 0, Math.PI * 2);
+          c.fill();
+          c.stroke();
+          c.restore();
+        }
+        c.fillStyle = '#ffd166';
+        c.beginPath();
+        c.arc(0, 0, size * 0.28, 0, Math.PI * 2);
+        c.fill();
+        c.fillStyle = '#f59e0b';
+        c.beginPath();
+        c.arc(-size * 0.06, -size * 0.06, size * 0.08, 0, Math.PI * 2);
+        c.fill();
+      }
+
+      function drawLoveLetter(c, size) {
+        const w = size * 1.95;
+        const h = size * 1.32;
+        c.save();
+        c.shadowColor = 'rgba(255, 209, 102, 0.75)';
+        c.shadowBlur = 14;
+        c.fillStyle = '#fff8e7';
+        c.strokeStyle = '#f4a261';
+        c.lineWidth = 2;
+        safeRoundRect(c, -w / 2, -h / 2, w, h, 5);
+        c.fill();
+        c.stroke();
+        c.shadowBlur = 0;
+
+        c.beginPath();
+        c.moveTo(-w / 2 + 2, -h / 2 + 2);
+        c.lineTo(0, h * 0.1);
+        c.lineTo(w / 2 - 2, -h / 2 + 2);
+        c.strokeStyle = '#e9c46a';
+        c.lineWidth = 1.8;
+        c.stroke();
+
+        drawHeart(c, 0, h * 0.06, size * 0.7, '#e11d64', true, 'rgba(225,29,100,0.45)');
+        c.restore();
+      }
+
+      function drawGrumpyCloud(c, size) {
+        c.save();
+        c.strokeStyle = '#60a5fa';
+        c.lineWidth = 2;
+        c.lineCap = 'round';
+        const dropOffset = (performance.now() * 0.04) % 10;
+        for (let i = -1; i <= 1; i++) {
+          const rx = i * 9;
+          const ry = size * 0.52 + dropOffset + (i === 0 ? 4 : 0);
+          c.beginPath();
+          c.moveTo(rx, ry);
+          c.lineTo(rx - 2, ry + 6);
+          c.stroke();
+        }
+
+        c.fillStyle = '#5b4b6b';
+        c.shadowColor = 'rgba(70, 40, 95, 0.45)';
+        c.shadowBlur = 10;
+        c.beginPath();
+        c.arc(-size * 0.42, size * 0.08, size * 0.44, 0, Math.PI * 2);
+        c.arc(size * 0.42, size * 0.08, size * 0.44, 0, Math.PI * 2);
+        c.arc(0, -size * 0.16, size * 0.54, 0, Math.PI * 2);
+        c.fill();
+        safeRoundRect(c, -size * 0.55, size * 0.05, size * 1.1, size * 0.44, 10);
+        c.fill();
+        c.shadowBlur = 0;
+
+        c.fillStyle = '#f8fafc';
+        c.beginPath();
+        c.arc(-size * 0.22, size * 0.04, 2.8, 0, Math.PI * 2);
+        c.arc(size * 0.22, size * 0.04, 2.8, 0, Math.PI * 2);
+        c.fill();
+
+        c.strokeStyle = '#e2e8f0';
+        c.lineWidth = 2;
+        c.beginPath();
+        c.moveTo(-size * 0.34, -size * 0.12);
+        c.lineTo(-size * 0.12, -size * 0.04);
+        c.moveTo(size * 0.34, -size * 0.12);
+        c.lineTo(size * 0.12, -size * 0.04);
+        c.stroke();
+
+        c.beginPath();
+        c.arc(0, size * 0.28, 5, Math.PI * 1.15, Math.PI * 1.85);
+        c.stroke();
+        c.restore();
+      }
+
+      function drawBasket(c) {
+        c.save();
+        c.translate(player.x, player.y);
+        c.rotate(player.tilt);
+        const sx = 1 + (1 - player.squash) * 0.3;
+        const sy = player.squash;
+        c.scale(sx, sy);
+
+        const fever = loveBombTimer > 0;
+        if (fever) {
+          const glow = c.createRadialGradient(0, 0, 10, 0, 0, 76);
+          glow.addColorStop(0, 'rgba(255, 77, 141, 0.42)');
+          glow.addColorStop(0.55, 'rgba(255, 209, 102, 0.22)');
+          glow.addColorStop(1, 'rgba(255, 77, 141, 0)');
+          c.fillStyle = glow;
+          c.beginPath();
+          c.arc(0, 0, 76, 0, Math.PI * 2);
+          c.fill();
+        }
+
+        c.fillStyle = darkMode ? 'rgba(0,0,0,0.32)' : 'rgba(140, 50, 80, 0.16)';
+        c.beginPath();
+        c.ellipse(0, 26, 46, 8, 0, 0, Math.PI * 2);
+        c.fill();
+
+        c.strokeStyle = '#c48a5b';
+        c.lineWidth = 6;
+        c.beginPath();
+        c.arc(0, -14, 34, Math.PI, 0, false);
+        c.stroke();
+
+        const wTop = player.halfW * 1.92;
+        const wBot = player.halfW * 1.38;
+        const h = 38;
+        const bodyGrad = c.createLinearGradient(0, -14, 0, h - 14);
+        bodyGrad.addColorStop(0, '#f4c694');
+        bodyGrad.addColorStop(1, '#c98b55');
+
+        c.fillStyle = bodyGrad;
+        c.strokeStyle = '#9c6644';
+        c.lineWidth = 2.2;
+        c.beginPath();
+        c.moveTo(-wTop / 2, -14);
+        c.lineTo(wTop / 2, -14);
+        c.lineTo(wBot / 2, h - 18);
+        c.quadraticCurveTo(0, h - 6, -wBot / 2, h - 18);
+        c.closePath();
+        c.fill();
+        c.stroke();
+
+        c.save();
+        c.clip();
+        c.strokeStyle = 'rgba(120, 68, 32, 0.28)';
+        c.lineWidth = 1.6;
+        for (let y = -6; y < h; y += 9) {
+          c.beginPath();
+          c.moveTo(-wTop / 2, y);
+          c.lineTo(wTop / 2, y);
+          c.stroke();
+        }
+        for (let x = -wTop / 2; x <= wTop / 2; x += 12) {
+          c.beginPath();
+          c.moveTo(x, -16);
+          c.lineTo(x * 0.72, h);
+          c.stroke();
+        }
+        c.restore();
+
+        c.fillStyle = '#ddb082';
+        c.strokeStyle = '#9c6644';
+        c.lineWidth = 2;
+        safeRoundRect(c, -wTop / 2 - 4, -20, wTop + 8, 11, 6);
+        c.fill();
+        c.stroke();
+
+        c.fillStyle = fever ? '#ffd166' : '#ff4d8d';
+        c.beginPath();
+        c.ellipse(-11, -3, 10, 6, -0.3, 0, Math.PI * 2);
+        c.ellipse(11, -3, 10, 6, 0.3, 0, Math.PI * 2);
+        c.fill();
+        c.fillStyle = fever ? '#f59e0b' : '#c9184a';
+        c.beginPath();
+        c.arc(0, -3, 4.5, 0, Math.PI * 2);
+        c.fill();
+
+        c.save();
+        c.translate(-wTop / 2 + 10, -18);
+        drawDaisy(c, 8.5);
+        c.restore();
+
+        c.save();
+        c.translate(wTop / 2 - 12, -18);
+        drawHeart(c, 0, 1, 13, '#ff4d8d', true);
+        c.restore();
+
+        c.restore();
+      }
+
+      // Render loop
+      function drawBackground() {
+        const fever = loveBombTimer > 0;
+        const grad = ctx.createLinearGradient(0, 0, 0, height);
+        if (darkMode) {
+          if (fever) {
+            grad.addColorStop(0, '#4a154b');
+            grad.addColorStop(0.55, '#6b1d4c');
+            grad.addColorStop(1, '#2b1224');
+          } else {
+            grad.addColorStop(0, '#241328');
+            grad.addColorStop(0.55, '#3b1b36');
+            grad.addColorStop(1, '#1f1020');
+          }
+        } else {
+          if (fever) {
+            grad.addColorStop(0, '#ffe3ec');
+            grad.addColorStop(0.5, '#ffd6e0');
+            grad.addColorStop(1, '#fff1cc');
+          } else {
+            grad.addColorStop(0, '#ffd6e0');
+            grad.addColorStop(0.52, '#fff0f5');
+            grad.addColorStop(1, '#ffe8d6');
+          }
+        }
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, width, height);
+
+        bgBokeh.forEach(b => {
+          ctx.fillStyle = fever
+            ? `rgba(255, 209, 102, ${b.alpha * 1.45})`
+            : (darkMode ? `rgba(255, 143, 171, ${b.alpha})` : `rgba(255, 255, 255, ${b.alpha * 2.4})`);
+          ctx.beginPath();
+          ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        bgClouds.forEach(cl => {
+          ctx.save();
+          ctx.translate(cl.x, cl.y);
+          ctx.scale(cl.scale, cl.scale);
+          ctx.fillStyle = darkMode
+            ? `rgba(255, 190, 210, ${cl.alpha * 0.25})`
+            : `rgba(255, 255, 255, ${cl.alpha})`;
+          ctx.beginPath();
+          ctx.arc(-22, 4, 20, 0, Math.PI * 2);
+          ctx.arc(0, -6, 26, 0, Math.PI * 2);
+          ctx.arc(24, 4, 19, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+
+        bgPetals.forEach(p => {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          ctx.fillStyle = darkMode ? 'rgba(255, 143, 171, 0.28)' : p.color;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        });
+
+        ctx.fillStyle = darkMode ? 'rgba(90, 32, 62, 0.55)' : 'rgba(255, 182, 193, 0.35)';
+        ctx.beginPath();
+        ctx.moveTo(0, height);
+        ctx.quadraticCurveTo(width * 0.28, height - 72, width * 0.62, height - 38);
+        ctx.quadraticCurveTo(width * 0.85, height - 18, width, height - 56);
+        ctx.lineTo(width, height);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      function render() {
+        ctx.save();
+        if (screenShake > 0.2 && !prefersReducedMotion) {
+          ctx.translate((Math.random() - 0.5) * screenShake, (Math.random() - 0.5) * screenShake);
+        }
+
+        drawBackground();
+
+        rings.forEach(ring => {
+          const t = ring.life / ring.maxLife;
+          ctx.save();
+          ctx.strokeStyle = `rgba(255, 77, 141, ${(1 - t) * 0.7})`;
+          ctx.lineWidth = Math.max(1, (1 - t) * 10);
+          ctx.beginPath();
+          ctx.arc(ring.x, ring.y, ring.r, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+        });
+
+        items.forEach(item => {
+          ctx.save();
+          ctx.translate(item.x, item.y);
+          ctx.rotate(item.rot);
+          switch (item.type) {
+            case 'heart_pink':
+              drawHeart(ctx, 0, 0, 32, '#ff6b9d', true, 'rgba(255,107,157,0.45)');
+              break;
+            case 'heart_ruby':
+              drawHeart(ctx, 0, 0, 34, '#e11d64', true, 'rgba(225,29,100,0.45)');
+              break;
+            case 'rainbow': {
+              const hue = (performance.now() * 0.25) % 360;
+              drawHeart(ctx, 0, 0, 36, `hsl(${hue}, 92%, 64%)`, true, `hsl(${hue}, 95%, 70%)`);
+              break;
+            }
+            case 'rose': drawRose(ctx, 18); break;
+            case 'tulip': drawTulip(ctx, 18); break;
+            case 'daisy': drawDaisy(ctx, 18); break;
+            case 'letter': drawLoveLetter(ctx, 18); break;
+            case 'cloud': drawGrumpyCloud(ctx, 21); break;
+          }
+          ctx.restore();
+        });
+
+        drawBasket(ctx);
+
+        particles.forEach(p => {
+          const alpha = Math.max(0, 1 - p.life / p.maxLife);
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rot);
+          if (p.kind === 'heart') {
+            drawHeart(ctx, 0, 0, p.size * 1.4, p.color, false);
+          } else {
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.size, p.size * 0.5, 0, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        });
+
+        floatingTexts.forEach(ft => {
+          const t = ft.life / ft.maxLife;
+          const alpha = t < 0.7 ? 1 : Math.max(0, 1 - (t - 0.7) / 0.3);
+          ctx.save();
+          ctx.globalAlpha = alpha;
+          ctx.font = `800 ${ft.size}px ui-rounded, system-ui, sans-serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = darkMode ? 'rgba(30, 10, 22, 0.85)' : 'rgba(255, 255, 255, 0.92)';
+          ctx.strokeText(ft.text, ft.x, ft.y);
+          ctx.fillStyle = ft.color;
+          ctx.fillText(ft.text, ft.x, ft.y);
+          ctx.restore();
+        });
+
+        if (bombFlash > 0.01) {
+          ctx.fillStyle = `rgba(255, 182, 206, ${bombFlash * 0.55})`;
+          ctx.fillRect(0, 0, width, height);
+        }
+
+        ctx.restore();
+      }
+
+      // Update loop
+      function updateBackdrop(dt) {
+        bgClouds.forEach(cl => {
+          cl.x += cl.speed * dt;
+          if (cl.x > width + 80) cl.x = -80;
+        });
+        bgBokeh.forEach(b => {
+          b.y += b.vy * dt;
+          b.x += Math.sin(performance.now() * 0.001 + b.phase) * 6 * dt;
+          if (b.y < -60) {
+            b.y = height + 60;
+            b.x = Math.random() * width;
+          }
+        });
+        bgPetals.forEach(p => {
+          p.y += p.vy * dt;
+          p.x += (p.vx + Math.sin(performance.now() * 0.0015 + p.rot) * 10) * dt;
+          p.rot += p.vrot * dt;
+          if (p.y > height + 20) {
+            p.y = -20;
+            p.x = Math.random() * width;
+          }
+        });
+      }
+
+      function update(dt) {
+        updateBackdrop(dt);
+        if (!running || paused) return;
+
+        elapsed += dt;
+        screenShake = Math.max(0, screenShake - dt * 28);
+        bombFlash = Math.max(0, bombFlash - dt * 1.9);
+
+        if (loveBombTimer > 0) {
+          loveBombTimer = Math.max(0, loveBombTimer - dt);
+        }
+
+        const keySpeed = Math.max(540, width * 0.85);
+        if (keys.left && !keys.right) {
+          pointerActive = false;
+          player.targetX -= keySpeed * dt;
+        } else if (keys.right && !keys.left) {
+          pointerActive = false;
+          player.targetX += keySpeed * dt;
+        }
+        player.targetX = Math.max(player.halfW, Math.min(width - player.halfW, player.targetX));
+
+        const prevX = player.x;
+        const followRate = pointerActive ? 22 : 16;
+        player.x += (player.targetX - player.x) * Math.min(1, followRate * dt);
+        player.vx = (player.x - prevX) / Math.max(dt, 0.001);
+        player.tilt = Math.max(-0.22, Math.min(0.22, player.vx * 0.00028));
+        player.squash += (1 - player.squash) * Math.min(1, 14 * dt);
+
+        spawnTimer -= dt;
+        if (spawnTimer <= 0) {
+          spawnItem();
+          const baseInterval = Math.max(0.32, 0.86 - elapsed * 0.0085);
+          spawnTimer = loveBombTimer > 0 ? baseInterval * 0.44 : baseInterval * (0.8 + Math.random() * 0.4);
+        }
+
+        const catchTop = player.y - 26;
+        const catchBottom = player.y + 22;
+
+        for (let i = items.length - 1; i >= 0; i--) {
+          const item = items[i];
+          item.y += item.vy * dt;
+          item.x += Math.sin(elapsed * 2.2 + item.swayPhase) * item.swayAmp * dt + item.vx * dt;
+          item.rot += item.vrot * dt;
+
+          const dx = Math.abs(item.x - player.x);
+          const caught = item.y + item.radius * 0.55 >= catchTop &&
+                         item.y - item.radius * 0.55 <= catchBottom &&
+                         dx <= player.halfW + item.radius * 0.52;
+
+          if (caught) {
+            handleCatch(item);
+            items.splice(i, 1);
+            continue;
+          }
+          if (item.y > height + 50) items.splice(i, 1);
+        }
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.life += dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vy += 260 * dt;
+          p.rot += p.vrot * dt;
+          if (p.life >= p.maxLife) particles.splice(i, 1);
+        }
+
+        for (let i = rings.length - 1; i >= 0; i--) {
+          const ring = rings[i];
+          ring.life += dt;
+          const t = ring.life / ring.maxLife;
+          ring.r = 20 + (ring.maxR - 20) * (1 - Math.pow(1 - t, 3));
+          if (ring.life >= ring.maxLife) rings.splice(i, 1);
+        }
+
+        for (let i = floatingTexts.length - 1; i >= 0; i--) {
+          const ft = floatingTexts[i];
+          ft.life += dt;
+          ft.y += ft.vy * dt;
+          ft.vy *= 0.96;
+          if (ft.life >= ft.maxLife) floatingTexts.splice(i, 1);
+        }
+
+        updateHUD();
+      }
+
+      function handleCatch(item) {
+        player.squash = 0.82;
+
+        if (item.type === 'cloud') {
+          if (loveBombTimer > 0) {
+            score += 30;
+            playChime(combo, true);
+            spawnBurst(item.x, item.y, ['#ffd166', '#ff8fab', '#c084fc'], 14, 0.8);
+            spawnFloatingText(item.x, item.y - 12, 'Love wins! +30', '#f59e0b', 16);
+            return;
+          }
+          combo = 0;
+          lives -= 1;
+          if (!prefersReducedMotion) screenShake = 9;
+          playBonkSound();
+          spawnBurst(item.x, item.y, ['#94a3b8', '#64748b', '#cbd5e1'], 12, 0.1);
+          spawnFloatingText(item.x, item.y - 14, 'Oops! Raincloud', '#64748b', 16);
+          if (lives <= 0) endGame();
+          return;
+        }
+
+        combo += 1;
+        const mult = getComboMultiplier();
+        let pts = 10;
+        let loveGain = 8;
+        let colors = ['#ff6b9d', '#ffb3c6', '#ffe5ec'];
+        let isSpecial = false;
+
+        if (item.type === 'heart_ruby') {
+          pts = 20; loveGain = 13; colors = ['#e11d64', '#ff4d8d', '#ffccd5'];
+        } else if (item.type === 'rose') {
+          pts = 15; loveGain = 11; colors = ['#f43f7d', '#ff8fab', '#52b788'];
+        } else if (item.type === 'tulip') {
+          pts = 15; loveGain = 10; colors = ['#ff70a6', '#ff99c8', '#74c69d'];
+        } else if (item.type === 'daisy') {
+          pts = 15; loveGain = 10; colors = ['#ffffff', '#ffd166', '#ffb3c6'];
+        } else if (item.type === 'letter') {
+          pts = 40; loveGain = 22; colors = ['#ffd166', '#ff4d8d', '#fff8e7'];
+          isSpecial = true;
+          unlockNextNote();
+        } else if (item.type === 'rainbow') {
+          pts = 50; loveGain = 26; colors = ['#ff4d8d', '#ffd166', '#60a5fa', '#c084fc'];
+          isSpecial = true;
+          if (lives < MAX_LIVES) {
+            lives += 1;
+            spawnFloatingText(item.x, item.y - 34, '+1 Heart Life!', '#e11d64', 15);
+          }
+        }
+
+        const totalPts = pts * mult;
+        score += totalPts;
+        if (score > bestScore) {
+          bestScore = score;
+          safeSet(STORAGE_KEY_BEST, bestScore);
+        }
+
+        if (loveBombTimer <= 0) loveMeter += loveGain;
+
+        playChime(combo - 1, isSpecial);
+        spawnBurst(item.x, item.y, colors, isSpecial ? 20 : 12, isSpecial ? 0.8 : 0.55);
+
+        if (combo % 5 === 0 || isSpecial) {
+          spawnFloatingText(item.x, item.y - 16, pickCompliment(), isSpecial ? '#d97706' : '#e11d64', 17);
+        } else {
+          spawnFloatingText(item.x, item.y - 12, `+${totalPts}`, '#e11d64', 15);
+        }
+
+        if (loveMeter >= 100 && loveBombTimer <= 0) triggerLoveBomb();
+      }
+
+      // Game lifecycle
+      function resetGame() {
+        score = 0;
+        lives = 3;
+        combo = 0;
+        loveMeter = 0;
+        loveBombTimer = 0;
+        loveBombsTriggered = 0;
+        elapsed = 0;
+        spawnTimer = 0.4;
+        screenShake = 0;
+        bombFlash = 0;
+        items = [];
+        particles = [];
+        floatingTexts = [];
+        rings = [];
+        player.x = width / 2;
+        player.targetX = width / 2;
+        player.tilt = 0;
+        player.squash = 1;
+        updateHUD();
+      }
+
+      function startGame() {
+        ensureAudio();
+        saveName(sweetheartNameInput.value);
+        resetGame();
+        running = true;
+        paused = false;
+        startOverlay.classList.add('hidden');
+        gameOverOverlay.classList.add('hidden');
+        pauseOverlay.classList.add('hidden');
+        pauseBtn.classList.remove('hidden');
+        pauseIcon.classList.remove('hidden');
+        playIcon.classList.add('hidden');
+        showToast(sweetheartName ? `Let's shower ${sweetheartName} in love!` : 'Catch hearts & fill the Love Meter!');
+      }
+
+      function togglePause(forceState) {
+        if (!running) return;
+        paused = typeof forceState === 'boolean' ? forceState : !paused;
+        if (paused) {
+          pauseOverlay.classList.remove('hidden');
+          pauseIcon.classList.add('hidden');
+          playIcon.classList.remove('hidden');
+        } else {
+          pauseOverlay.classList.add('hidden');
+          pauseIcon.classList.remove('hidden');
+          playIcon.classList.add('hidden');
+          lastFrame = performance.now();
+        }
+      }
+
+      function endGame() {
+        running = false;
+        paused = false;
+        pauseBtn.classList.add('hidden');
+        finalScoreEl.textContent = score.toLocaleString();
+        finalBestEl.textContent = bestScore.toLocaleString();
+        finalBombsEl.textContent = String(loveBombsTriggered);
+        gameOverTitle.textContent = sweetheartName ? `So Much Love, ${sweetheartName}!` : 'So Much Love!';
+        gameOverMessage.textContent = score >= 500
+          ? "Wow, you caught an entire bouquet of love! You truly have my whole heart."
+          : "No matter what the score says, you already won my whole heart.";
+        gameOverOverlay.classList.remove('hidden');
+        updateHUD();
+      }
+
+      // Input listeners
+      canvas.addEventListener('pointerdown', e => {
+        if (!running || paused) return;
+        pointerActive = true;
+        player.targetX = e.clientX;
+      });
+      canvas.addEventListener('pointermove', e => {
+        if (!running || paused) return;
+        if (e.pointerType === 'mouse' || e.buttons > 0 || pointerActive) {
+          pointerActive = true;
+          player.targetX = e.clientX;
+        }
+      });
+      window.addEventListener('pointerup', () => {
+        pointerActive = false;
+      });
+
+      window.addEventListener('keydown', e => {
+        if (e.target === sweetheartNameInput) return;
+        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = true;
+        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = true;
+        if ((e.key === 'p' || e.key === 'P' || e.key === 'Escape') && running) {
+          if (!notesModal.classList.contains('hidden')) closeNotes();
+          else togglePause();
+        }
+      });
+      window.addEventListener('keyup', e => {
+        if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') keys.left = false;
+        if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') keys.right = false;
+      });
+
+      startBtn.addEventListener('click', startGame);
+      sweetheartNameInput.addEventListener('keydown', e => {
+        if (e.key === 'Enter') startGame();
+      });
+      sweetheartNameInput.addEventListener('input', e => saveName(e.target.value));
+
+      pauseBtn.addEventListener('click', () => togglePause());
+      resumeBtn.addEventListener('click', () => togglePause(false));
+      restartFromPauseBtn.addEventListener('click', startGame);
+      playAgainBtn.addEventListener('click', startGame);
+
+      muteBtn.addEventListener('click', () => {
+        muted = !muted;
+        soundOnIcon.classList.toggle('hidden', muted);
+        soundOffIcon.classList.toggle('hidden', !muted);
+      });
+
+      function openNotes() {
+        if (running && !paused) togglePause(true);
+        renderNotesModal();
+        notesModal.classList.remove('hidden');
+      }
+      function closeNotes() {
+        notesModal.classList.add('hidden');
+      }
+
+      notesBtn.addEventListener('click', openNotes);
+      viewNotesEndBtn.addEventListener('click', openNotes);
+      closeNotesBtn.addEventListener('click', closeNotes);
+      closeNotesFooterBtn.addEventListener('click', closeNotes);
+      notesModal.addEventListener('click', e => {
+        if (e.target === notesModal) closeNotes();
+      });
+
+      window.addEventListener('resize', resize);
+
+      // Start loop
+      let lastFrame = performance.now();
+      function loop(now) {
+        const dt = Math.min(Math.max((now - lastFrame) / 1000, 0), 0.05);
+        lastFrame = now;
+        update(dt);
+        render();
+        requestAnimationFrame(loop);
+      }
+
+      sweetheartNameInput.value = sweetheartName;
+      updateDedicationText();
+      applyTheme();
+      resize();
+      updateHUD();
+      requestAnimationFrame(loop);
+    })();
+  </script>
+</body>
+</html>
