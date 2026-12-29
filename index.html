@@ -704,7 +704,7 @@
         </div>
         <div class="legend-item">
           <div class="legend-emoji">&#128165; &#128150;</div>
-          <div>100% Love Bomb</div>
+          <div>100% Love Burst</div>
         </div>
       </div>
 
@@ -745,8 +745,8 @@
           <div id="finalBest" class="stat-tile-value">0</div>
         </div>
         <div class="stat-tile">
-          <div class="stat-label">Bombs</div>
-          <div id="finalBombs" class="stat-tile-value" style="color: var(--gold);">0</div>
+          <div class="stat-label">Bursts</div>
+          <div id="finalBursts" class="stat-tile-value" style="color: var(--gold);">0</div>
         </div>
       </div>
 
@@ -766,7 +766,7 @@
         <div>
           <h2>&#128140; Love Letters</h2>
           <p class="subtitle" style="margin-bottom: 0; font-size: 12px;">
-            Catch golden letters &amp; trigger Love Bombs to reveal our lines.
+            Catch golden letters &amp; trigger Love Bursts to reveal our lines.
           </p>
         </div>
         <button id="closeNotesBtn" type="button" class="notes-close" aria-label="Close love letters">&times;</button>
@@ -845,7 +845,57 @@
             "you're so awesome 🥰🥰🥰",
             "cute 🤭",
             "cute cute wale",
-            "hot hot bhi"
+            "hot hot bhi",
+            "Merina, how are you soooooo cute yarr 🥹❤️",
+            "Aww my baby kita pyara lagg raha hai....",
+            "You are more attractive when you yappp 🥰",
+            "Pata hai, you look beautiful even when you're angry.",
+            "Meri cute cute si bacchi hai tu 🤭",
+            "Yarr why do you have such a pretty smile 😭❤️",
+            "Hot hot bhi, cute cute bhi.",
+            "I swear your eyes are sooo pretty.",
+            "Merinaaa, you're literally my favourite notification.",
+            "Bhaut sundar lagg rahi hai meri baby 🥰",
+            "You look so adorable when you're excited.",
+            "I could listen to your yapping all day baby.",
+            "Tera face dekh ke automatically smile aa jati hai.",
+            "My pretty girl is getting prettier every day.",
+            "You're so beautiful, it's actually unfair.",
+            "Aww meri jaan, kitni pyari hai tu 💕",
+            "I love the way you say my name.",
+            "You're so cute when you're trying to act innocent 🤭",
+            "Merina, tu smile karti hai na toh alag hi sundar lagti hai.",
+            "I miss that cute face of yours so much.",
+            "You're my favourite little distraction.",
+            "Baby your smile is literally my weakness.",
+            "Tu saree mein bhaut jyada beautiful lagti hai.",
+            "How can someone be this cute and hot at the same time 😭",
+            "I could stare at your face for hours.",
+            "My strong baccha, I'm so proud of you ❤️",
+            "I love your cute little expressions.",
+            "You're so awesome baby, seriously.",
+            "Merina, teri voice bhaut pyari hai yarr.",
+            "You look like a whole beautiful dream.",
+            "Aww my pretty baby, idhar aao 🤭",
+            "I love how cute you get when you're shy.",
+            "Tera yapping bhi mujhe flirting jaisa lagta hai.",
+            "You're more beautiful than you realise.",
+            "Baby, your eyes are dangerously pretty.",
+            "I love that little smile you give on video calls.",
+            "Meri hot si cute si baby hai tu.",
+            "You're the kind of pretty I could never get tired of looking at.",
+            "Tujhe dekh ke lagta hai aur thoda pyar karu tujhe.",
+            "You're so adorable, I just wanna squeeze you in my arms.",
+            "Merinaaa, your face is stuck in my head again.",
+            "You look so pretty without even trying.",
+            "Meri beautiful si strong girl 🥹❤️",
+            "I love your annoying cute little habits.",
+            "Baby, you're my favourite person to talk to.",
+            "Tu jab hasta hai na, bhaut pyara lagta hai.",
+            "I swear every time I see you, I fall for you a little more.",
+            "Aww meri cutie pie, kita cute hai mera baccha.",
+            "You're so pretty, I forget what I was about to say.",
+            "Merina, you don't even realise how beautiful, cute and attractive you are to me. I love every little thing about you baby 🥰❤️"
           ]
         },
         {
@@ -996,7 +1046,7 @@
       const gameOverMessage = document.getElementById('gameOverMessage');
       const finalScoreEl = document.getElementById('finalScore');
       const finalBestEl = document.getElementById('finalBest');
-      const finalBombsEl = document.getElementById('finalBombs');
+      const finalBurstsEl = document.getElementById('finalBursts');
       const playAgainBtn = document.getElementById('playAgainBtn');
       const viewNotesEndBtn = document.getElementById('viewNotesEndBtn');
       const endNotesCountEl = document.getElementById('endNotesCount');
@@ -1090,7 +1140,7 @@
         });
       }
 
-      function playLoveBombSound() {
+      function playLoveBurstSound() {
         const ac = ensureAudio();
         if (!ac) return;
         const now = ac.currentTime;
@@ -1206,11 +1256,11 @@
       let misses = 0;
       let combo = 0;
       let loveMeter = 0;
-      let loveBombTimer = 0;
-      let loveBombsTriggered = 0;
+      let loveBurstTimer = 0;
+      let loveBurstsTriggered = 0;
       let elapsed = 0;
       let screenShake = 0;
-      let bombFlash = 0;
+      let burstFlash = 0;
       let lastComplimentIdx = -1;
       let toastTimerId = null;
 
@@ -1244,10 +1294,10 @@
           comboBadgeEl.classList.add('hidden');
         }
 
-        if (loveBombTimer > 0) {
-          const pct = Math.max(0, Math.min(100, (loveBombTimer / 6.0) * 100));
+        if (loveBurstTimer > 0) {
+          const pct = Math.max(0, Math.min(100, (loveBurstTimer / 6.0) * 100));
           loveBarEl.style.width = `${pct}%`;
-          loveLabelEl.textContent = 'LOVE BOMB ACTIVE!';
+          loveLabelEl.textContent = 'LOVE BURST ACTIVE!';
         } else {
           loveBarEl.style.width = `${Math.min(100, loveMeter)}%`;
           loveLabelEl.textContent = loveMeter >= 80 ? 'Almost Ready!' : 'Love Meter';
@@ -1333,7 +1383,7 @@
         revealToggleBtn.textContent = peekAll ? 'Hide Locked' : 'Peek All';
       }
 
-      // Particles & Love Bomb
+      // Particles & Love Burst
       function spawnBurst(x, y, colors, count = 12, heartRatio = 0.55, speedMult = 1) {
         const finalCount = prefersReducedMotion ? Math.max(3, Math.floor(count * 0.4)) : count;
         for (let i = 0; i < finalCount; i++) {
@@ -1368,17 +1418,17 @@
         });
       }
 
-      function triggerLoveBomb() {
-        loveBombTimer = 6.0;
+      function triggerLoveBurst() {
+        loveBurstTimer = 6.0;
         loveMeter = 0;
-        loveBombsTriggered += 1;
-        bombFlash = 0.85;
+        loveBurstsTriggered += 1;
+        burstFlash = 0.85;
         if (!prefersReducedMotion) screenShake = 11;
-        playLoveBombSound();
+        playLoveBurstSound();
 
         rings.push({ x: player.x, y: player.y - 10, r: 20, maxR: Math.max(width, height) * 0.75, life: 0, maxLife: 0.85 });
         spawnBurst(width / 2, height * 0.42, ['#ff4d8d', '#ff8fab', '#ffd166', '#fb7185', '#c084fc'], 44, 0.78, 1.45);
-        spawnFloatingText(width / 2, height * 0.36, 'LOVE BOMB FOR MERINA!', '#ff2d78', Math.min(28, Math.max(18, width * 0.058)));
+        spawnFloatingText(width / 2, height * 0.36, 'LOVE BURST FOR MERINA!', '#ff2d78', Math.min(28, Math.max(18, width * 0.058)));
 
         unlockRandomLetters(3, true);
         updateHUD();
@@ -1393,7 +1443,7 @@
           if (items[i].y < minY) minY = items[i].y;
         }
         // Strict single-line spacing so no two items sit on the same line
-        const minGap = loveBombTimer > 0 ? Math.max(115, height * 0.22) : Math.max(165, height * 0.31);
+        const minGap = loveBurstTimer > 0 ? Math.max(115, height * 0.22) : Math.max(165, height * 0.31);
         return minY >= minGap;
       }
 
@@ -1401,7 +1451,7 @@
         const margin = 44;
         const x = margin + Math.random() * Math.max(20, width - margin * 2);
         const speedScale = 1 + Math.min(elapsed * 0.0085, 0.78);
-        const fever = loveBombTimer > 0;
+        const fever = loveBurstTimer > 0;
         const r = Math.random();
 
         const letterOnScreen = items.some(it => it.type === 'letter');
@@ -1742,7 +1792,7 @@
         const sy = player.squash;
         c.scale(sx, sy);
 
-        const fever = loveBombTimer > 0;
+        const fever = loveBurstTimer > 0;
         if (fever) {
           const glow = c.createRadialGradient(0, 0, 10, 0, 0, 78);
           glow.addColorStop(0, 'rgba(255, 77, 141, 0.44)');
@@ -1834,7 +1884,7 @@
 
       // Render loop
       function drawBackground() {
-        const fever = loveBombTimer > 0;
+        const fever = loveBurstTimer > 0;
         const grad = ctx.createLinearGradient(0, 0, 0, height);
         if (darkMode) {
           if (fever) {
@@ -1982,8 +2032,8 @@
           ctx.restore();
         });
 
-        if (bombFlash > 0.01) {
-          ctx.fillStyle = `rgba(255, 182, 206, ${bombFlash * 0.55})`;
+        if (burstFlash > 0.01) {
+          ctx.fillStyle = `rgba(255, 182, 206, ${burstFlash * 0.55})`;
           ctx.fillRect(0, 0, width, height);
         }
 
@@ -2021,10 +2071,10 @@
 
         elapsed += dt;
         screenShake = Math.max(0, screenShake - dt * 28);
-        bombFlash = Math.max(0, bombFlash - dt * 1.9);
+        burstFlash = Math.max(0, burstFlash - dt * 1.9);
 
-        if (loveBombTimer > 0) {
-          loveBombTimer = Math.max(0, loveBombTimer - dt);
+        if (loveBurstTimer > 0) {
+          loveBurstTimer = Math.max(0, loveBurstTimer - dt);
         }
 
         const keySpeed = Math.max(560, width * 0.88);
@@ -2109,7 +2159,7 @@
       }
 
       function handleMiss(item) {
-        if (loveBombTimer > 0) return; // Forgiving during Love Bomb fever!
+        if (loveBurstTimer > 0) return; // Forgiving during Love Burst fever!
         combo = 0;
         misses += 1;
         playMissSound();
@@ -2165,13 +2215,13 @@
           safeSet(STORAGE_KEY_BEST, bestScore);
         }
 
-        if (loveBombTimer <= 0) loveMeter += loveGain;
+        if (loveBurstTimer <= 0) loveMeter += loveGain;
 
         playChime(combo - 1, isSpecial);
         spawnBurst(item.x, item.y, colors, isSpecial ? 22 : 12, isSpecial ? 0.8 : 0.45);
         spawnFloatingText(item.x, item.y - 12, `+${totalPts}`, isSpecial ? '#d97706' : '#e11d64', isSpecial ? 17 : 15);
 
-        if (loveMeter >= 100 && loveBombTimer <= 0) triggerLoveBomb();
+        if (loveMeter >= 100 && loveBurstTimer <= 0) triggerLoveBurst();
       }
 
       // Game lifecycle
@@ -2180,11 +2230,11 @@
         misses = 0;
         combo = 0;
         loveMeter = 0;
-        loveBombTimer = 0;
-        loveBombsTriggered = 0;
+        loveBurstTimer = 0;
+        loveBurstsTriggered = 0;
         elapsed = 0;
         screenShake = 0;
-        bombFlash = 0;
+        burstFlash = 0;
         items = [];
         particles = [];
         floatingTexts = [];
@@ -2231,7 +2281,7 @@
         pauseBtn.classList.add('hidden');
         finalScoreEl.textContent = score.toLocaleString();
         finalBestEl.textContent = bestScore.toLocaleString();
-        finalBombsEl.textContent = String(loveBombsTriggered);
+        finalBurstsEl.textContent = String(loveBurstsTriggered);
         gameOverMessage.textContent = score >= 500
           ? "Wow Merina, you caught a whole garden of love! Proud of you baby."
           : "You missed 10 flowers/letters — but you still already won my whole heart.";
