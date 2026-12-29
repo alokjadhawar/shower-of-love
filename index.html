@@ -1297,7 +1297,7 @@
         if (loveBurstTimer > 0) {
           const pct = Math.max(0, Math.min(100, (loveBurstTimer / 6.0) * 100));
           loveBarEl.style.width = `${pct}%`;
-          loveLabelEl.textContent = 'LOVE BURST ACTIVE!';
+          loveLabelEl.textContent = 'LOVE Burst ACTIVE!';
         } else {
           loveBarEl.style.width = `${Math.min(100, loveMeter)}%`;
           loveLabelEl.textContent = loveMeter >= 80 ? 'Almost Ready!' : 'Love Meter';
@@ -1428,7 +1428,7 @@
 
         rings.push({ x: player.x, y: player.y - 10, r: 20, maxR: Math.max(width, height) * 0.75, life: 0, maxLife: 0.85 });
         spawnBurst(width / 2, height * 0.42, ['#ff4d8d', '#ff8fab', '#ffd166', '#fb7185', '#c084fc'], 44, 0.78, 1.45);
-        spawnFloatingText(width / 2, height * 0.36, 'LOVE BURST FOR MERINA!', '#ff2d78', Math.min(28, Math.max(18, width * 0.058)));
+        spawnFloatingText(width / 2, height * 0.36, 'LOVE Burst FOR MERINA!', '#ff2d78', Math.min(28, Math.max(18, width * 0.058)));
 
         unlockRandomLetters(3, true);
         updateHUD();
